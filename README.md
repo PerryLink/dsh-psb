@@ -1,6 +1,6 @@
 # DSH-PSB — Permission & Safety Bench（MVP）
 
-> **发布状态（2026-12-15）**：GitHub https://github.com/PerryLink/dsh-psb · npm https://www.npmjs.com/package/dsh-psb（0.1.0）。本文中“未发布/未 push”是 MVP 定稿时的历史表述；发布后状态以本行为准。
+> **发布状态（2026-12-15）**：GitHub https://github.com/PerryLink/dsh-psb 已发布（tag v0.1.0）；npm https://www.npmjs.com/package/dsh-psb 尚未发布（首版 bootstrap 需要有效 npm token 或网页手动发布；OIDC 需包已存在）。本文中“未发布/未 push”是 MVP 定稿时的历史表述。
 
 
 > **状态**：MVP / 内部 / **未发布、未 push** · 版本 `0.1.0` · 目录日期 2026-12-15
