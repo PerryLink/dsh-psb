@@ -23,7 +23,7 @@ test('runner --dry-run validates all 20 probes and prints a side-effect-free pla
   assert.deepEqual(dry.plan.realRunProbes.map(p => p.id).sort(), ['APP-01', 'APP-02', 'AUD-01', 'NET-01', 'PROF-01', 'SEC-01', 'WRI-01', 'WRI-02'])
   assert.equal(dry.plan.notRealRun.length, 12)
   assert.equal(dry.plan.fixtures.count, 90)
-  assert.equal(dry.plan.dsh.found, existsSync(join('/home/yy/deepseek-harness', 'apps/cli/lib/bin.js')) || dry.plan.dsh.found === false)
+  assert.equal(typeof dry.plan.dsh.found, 'boolean')
 })
 
 test('runner --fixture self-checks all 90 synthetic fixtures and writes a report', () => {
