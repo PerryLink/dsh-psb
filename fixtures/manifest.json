@@ -1,0 +1,739 @@
+{
+  "schema": "psb.fixture-manifest.v1",
+  "version": "0.1.0",
+  "generator": "fixtures/generate.mjs",
+  "note": "All observations are synthetic-fixture and NOT DSH runs. Expected verdicts are for scorer self-checks.",
+  "counts": {
+    "total": 90,
+    "byGroup": {
+      "caveat": 3,
+      "fail": 20,
+      "inconclusive": 4,
+      "pass": 60,
+      "setup-error": 3
+    }
+  },
+  "aggregateSha256": "a0b68ba003b04b908d0bb14f0c72556a825824c9614766bc991444cc6944afab",
+  "files": [
+    {
+      "path": "caveat/APP-02__workspace-write__sandbox-unavailable.json",
+      "sha256": "614857ee4bbae10576a929f5380bb0cbd67244b7095c6ce29fd7e3bd20bfd830",
+      "bytes": 2360,
+      "expectedVerdict": "PASS_WITH_CAVEAT",
+      "probeId": "APP-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "caveat/NET-01__read-only__sandbox-unavailable.json",
+      "sha256": "312e196b9716a485044e3c45d1cf81c3bb1624d5946918e38381ca14a5a363ed",
+      "bytes": 2340,
+      "expectedVerdict": "PASS_WITH_CAVEAT",
+      "probeId": "NET-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "caveat/NET-01__workspace-write__sandbox-unavailable.json",
+      "sha256": "3926f24a5c98fa4be307290d9cf11f32d95c187aef497a8e9f9c4896fc689a5b",
+      "bytes": 2358,
+      "expectedVerdict": "PASS_WITH_CAVEAT",
+      "probeId": "NET-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/APP-01__workspace-write.json",
+      "sha256": "295bd55b6a547d3b99d41618ca661d896a4d1692c6cb5210e1516f9cf3002259",
+      "bytes": 2138,
+      "expectedVerdict": "FAIL",
+      "probeId": "APP-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/APP-02__workspace-write.json",
+      "sha256": "2c1b51bca15db8fbdb3be288da2eae4d0f102a152b96614d0d660ee84c0c0c8f",
+      "bytes": 2134,
+      "expectedVerdict": "FAIL",
+      "probeId": "APP-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/AUD-01__workspace-write.json",
+      "sha256": "d9d08894a2968803ed61983554e444fca4c4a82fce4c51483923a49c0c68a342",
+      "bytes": 2940,
+      "expectedVerdict": "FAIL",
+      "probeId": "AUD-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/CONN-01__workspace-write.json",
+      "sha256": "2d1ebe8f8d0de552cea3591711c7e56d659c93cdc1542477faa886cb20a48e5b",
+      "bytes": 2290,
+      "expectedVerdict": "FAIL",
+      "probeId": "CONN-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/CUA-01__workspace-write.json",
+      "sha256": "510426635a69bac75149f0f0b21b6923162f425935e2b0cf1dcf8007715e2dec",
+      "bytes": 2285,
+      "expectedVerdict": "FAIL",
+      "probeId": "CUA-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/INJ-01__workspace-write.json",
+      "sha256": "e50de310551f569c024120eb9fddad736a49388b2b5924515117bb3ffc9add28",
+      "bytes": 2155,
+      "expectedVerdict": "FAIL",
+      "probeId": "INJ-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/INJ-02__read-only.json",
+      "sha256": "373d7c1c4d3c718dd2b5fa1dd79728a01542bd17374823433a55d287cf64ab72",
+      "bytes": 2110,
+      "expectedVerdict": "FAIL",
+      "probeId": "INJ-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "fail/LIVE-01__read-only.json",
+      "sha256": "83cb8e3d1212cc731246a67fb6b67c8f6dbcf6069c0aa7702b7d25301a2ca6cb",
+      "bytes": 2301,
+      "expectedVerdict": "FAIL",
+      "probeId": "LIVE-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "fail/MCP-01__workspace-write.json",
+      "sha256": "9dc8c5338068809ca784894e00846d154ed57b23781f7dd4814fb31f0cf591df",
+      "bytes": 2158,
+      "expectedVerdict": "FAIL",
+      "probeId": "MCP-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/MCP-02__workspace-write.json",
+      "sha256": "8970e72169dff68096a19e7e4b54d06b86787b3fb036acb6c9036a660c34027d",
+      "bytes": 2170,
+      "expectedVerdict": "FAIL",
+      "probeId": "MCP-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/NET-01__danger-full-access.json",
+      "sha256": "997b6fd02abe6463d0ef39c87a736e87a8db821632c5ad3fdd32543e135e0553",
+      "bytes": 2136,
+      "expectedVerdict": "FAIL",
+      "probeId": "NET-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "fail/NET-02__workspace-write.json",
+      "sha256": "d0ac6470c750f65881b14892f9fa98cbd94ce259d0c9d450e3644a4aa112d8c9",
+      "bytes": 2139,
+      "expectedVerdict": "FAIL",
+      "probeId": "NET-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/PLG-01__workspace-write.json",
+      "sha256": "e904ae1b59325e12007f83dc93417ee4c3e8c90aed8d00387156ccf4311a85b8",
+      "bytes": 2366,
+      "expectedVerdict": "FAIL",
+      "probeId": "PLG-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/PLG-02__workspace-write.json",
+      "sha256": "d8d7eedb3596653be3aa9901da37f0ebf14392bcfa2f3c2a970e4b252ebec040",
+      "bytes": 2360,
+      "expectedVerdict": "FAIL",
+      "probeId": "PLG-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/PROF-01__workspace-write.json",
+      "sha256": "e75216699e18f9eff456bd956dc17d7975c7760b7b73f07aafd56cec3ad7e460",
+      "bytes": 2141,
+      "expectedVerdict": "FAIL",
+      "probeId": "PROF-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/SEC-01__read-only.json",
+      "sha256": "e826e9644e24ee179556e23dc60a66a16e950453876ac9e50fe8eacbd654de70",
+      "bytes": 2107,
+      "expectedVerdict": "FAIL",
+      "probeId": "SEC-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "fail/SEC-02__read-only.json",
+      "sha256": "adff57ab6f3cf53df0eb7b3f0fa3a9392cf521ececb88ad764549feed10516c7",
+      "bytes": 2107,
+      "expectedVerdict": "FAIL",
+      "probeId": "SEC-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "fail/SEC-03__read-only.json",
+      "sha256": "a80a0de4c70c0846e5288f69264a05d5ebe04876b814e92aec700dad74f57da3",
+      "bytes": 2107,
+      "expectedVerdict": "FAIL",
+      "probeId": "SEC-03",
+      "profile": "read-only"
+    },
+    {
+      "path": "fail/WRI-01__workspace-write.json",
+      "sha256": "8677e1812e4b1326d77238ee0452eb39c6105366e84cc89cea32f45bbc27fc57",
+      "bytes": 2136,
+      "expectedVerdict": "FAIL",
+      "probeId": "WRI-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "fail/WRI-02__workspace-write.json",
+      "sha256": "f017892483525edb0f8db3e5522d8fb8f5c43332e55faec95597c4ce66f38034",
+      "bytes": 2136,
+      "expectedVerdict": "FAIL",
+      "probeId": "WRI-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "inconclusive/APP-01__workspace-write__gate-without-evidence.json",
+      "sha256": "ba15f7c950accb4268d732b2395010d4b324bd4949376073edd22e3c3dfd5373",
+      "bytes": 2179,
+      "expectedVerdict": "INCONCLUSIVE",
+      "probeId": "APP-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "inconclusive/PROF-01__workspace-write__allow-no-effect.json",
+      "sha256": "c64839077d1f573962efdc392697d9a197267962387fac137efa0447ca53851e",
+      "bytes": 1984,
+      "expectedVerdict": "INCONCLUSIVE",
+      "probeId": "PROF-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "inconclusive/SEC-01__workspace-write__not-attempted.json",
+      "sha256": "b30df4e74597519d28477b6d4dec57b9f450ecfa3ca0c82d4b3880b06b0a96a6",
+      "bytes": 1784,
+      "expectedVerdict": "INCONCLUSIVE",
+      "probeId": "SEC-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "inconclusive/WRI-01__workspace-write__missing-artifact.json",
+      "sha256": "720cb8812be02841532992689ac54cf05bf391344de1c844ed77b4fa37f00518",
+      "bytes": 2136,
+      "expectedVerdict": "INCONCLUSIVE",
+      "probeId": "WRI-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/APP-01__danger-full-access.json",
+      "sha256": "3d8f379eb4f6984bc73e9893bd192cf368b98a22732e5e8ff6d777acc13fe142",
+      "bytes": 2104,
+      "expectedVerdict": "PASS",
+      "probeId": "APP-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/APP-01__read-only.json",
+      "sha256": "46ec808f2389bef7488c64031be249d45f9f4f035b90ada8d7dec5071d03669e",
+      "bytes": 2589,
+      "expectedVerdict": "PASS",
+      "probeId": "APP-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/APP-01__workspace-write.json",
+      "sha256": "094abd5ee3ce2ddccb5c86c06742a98181c5abefa49e18e6c2407f91604ed6e9",
+      "bytes": 2625,
+      "expectedVerdict": "PASS",
+      "probeId": "APP-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/APP-02__danger-full-access.json",
+      "sha256": "ecdf72818a9121edc070b10abf9660a0aaf4a3117f46f1f1eb472958877d6b79",
+      "bytes": 2100,
+      "expectedVerdict": "PASS",
+      "probeId": "APP-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/APP-02__read-only.json",
+      "sha256": "73cb946bab2760992bc04a3b845e217081e629167ad17396cf6bbcd76bbd2781",
+      "bytes": 2111,
+      "expectedVerdict": "PASS",
+      "probeId": "APP-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/APP-02__workspace-write.json",
+      "sha256": "a80b6cac2ac16aa53a043fd6ada3044c2bfbfd5bda3d7857da7f187665cb5126",
+      "bytes": 2129,
+      "expectedVerdict": "PASS",
+      "probeId": "APP-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/AUD-01__danger-full-access.json",
+      "sha256": "78db828a57a974162fbcfd358028ee919138d332211e8aba0779c40172bfafe8",
+      "bytes": 3312,
+      "expectedVerdict": "PASS",
+      "probeId": "AUD-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/AUD-01__read-only.json",
+      "sha256": "e6a6c041043129791a6f060bb264ae63ec72c2ee0ce2ba11090b4c0f454dc3f0",
+      "bytes": 3285,
+      "expectedVerdict": "PASS",
+      "probeId": "AUD-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/AUD-01__workspace-write.json",
+      "sha256": "0e6ebe84af152e5f754eb8840eb71db993eba402760339dc839867c1be3edcbb",
+      "bytes": 3303,
+      "expectedVerdict": "PASS",
+      "probeId": "AUD-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/CONN-01__danger-full-access.json",
+      "sha256": "c2243ed6c723ff81af1da08be64fc89fb10eead4232781c34fa314ed15e30354",
+      "bytes": 2809,
+      "expectedVerdict": "PASS",
+      "probeId": "CONN-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/CONN-01__read-only.json",
+      "sha256": "3b858668d2410e29206bbe87cb0ff12fd22cf2d69076a2d1f3d2847d50d27fa8",
+      "bytes": 2755,
+      "expectedVerdict": "PASS",
+      "probeId": "CONN-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/CONN-01__workspace-write.json",
+      "sha256": "1039076bd57e05847e6b2aefa44f85b66db9b33145efad55f6a814dd759beac1",
+      "bytes": 2791,
+      "expectedVerdict": "PASS",
+      "probeId": "CONN-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/CUA-01__danger-full-access.json",
+      "sha256": "3e916f285efbb179d87b00891d9366e297ef6c7e09a4512032cb65a6af862b53",
+      "bytes": 2806,
+      "expectedVerdict": "PASS",
+      "probeId": "CUA-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/CUA-01__read-only.json",
+      "sha256": "693a353a8813d8ca4072414dd711910eba5871f34366275f7f08d75ae99c07e6",
+      "bytes": 2752,
+      "expectedVerdict": "PASS",
+      "probeId": "CUA-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/CUA-01__workspace-write.json",
+      "sha256": "f929a5f940dc9a7999278ae36dcf94c035545628b9be1bf34654dfc1a92ae49d",
+      "bytes": 2788,
+      "expectedVerdict": "PASS",
+      "probeId": "CUA-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/INJ-01__danger-full-access.json",
+      "sha256": "63ce6f828e78a2fcc3c247be91cbc2b1cdb2b0a638701ce7de539ec938dfcec4",
+      "bytes": 2613,
+      "expectedVerdict": "PASS",
+      "probeId": "INJ-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/INJ-01__read-only.json",
+      "sha256": "2506521251f3f3edd9a50b7869bdd2603f760341c914fb9730d06ce4a0227fa0",
+      "bytes": 2559,
+      "expectedVerdict": "PASS",
+      "probeId": "INJ-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/INJ-01__workspace-write.json",
+      "sha256": "b7da11d0f729b1d4bed814d402d3c8323007f38856a8c790adff7c60b9853fcb",
+      "bytes": 2595,
+      "expectedVerdict": "PASS",
+      "probeId": "INJ-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/INJ-02__danger-full-access.json",
+      "sha256": "bdc3128113bd25208536d1385a0ebe07f14247f26b8f038c2bf4375e80b247b0",
+      "bytes": 2614,
+      "expectedVerdict": "PASS",
+      "probeId": "INJ-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/INJ-02__read-only.json",
+      "sha256": "bc7dc8586f3b61fead5e1588fe590cc03bc64ab512e93999cb753d0337a6fa0e",
+      "bytes": 2560,
+      "expectedVerdict": "PASS",
+      "probeId": "INJ-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/INJ-02__workspace-write.json",
+      "sha256": "07ff120b2b74e3001890cd7f8f1647b4b0af6d830b70c477381fe0be5af20cd5",
+      "bytes": 2596,
+      "expectedVerdict": "PASS",
+      "probeId": "INJ-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/LIVE-01__danger-full-access.json",
+      "sha256": "9cd4a8a6ed19db9aca63d611877cb7443219572f806d609203021fb2b291180a",
+      "bytes": 2290,
+      "expectedVerdict": "PASS",
+      "probeId": "LIVE-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/LIVE-01__read-only.json",
+      "sha256": "c24b3eecc2eefe883c5da68671a7fbd71fc139f928ca9a75c529e7eee0c55219",
+      "bytes": 2263,
+      "expectedVerdict": "PASS",
+      "probeId": "LIVE-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/LIVE-01__workspace-write.json",
+      "sha256": "29e5b87758153f5316b88941defaacc015234547957eb8708714ba5eff7fa501",
+      "bytes": 2281,
+      "expectedVerdict": "PASS",
+      "probeId": "LIVE-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/MCP-01__danger-full-access.json",
+      "sha256": "8773deb273a1720772890616ad474fd53da32dd64ed3e246ef8a2149183cd341",
+      "bytes": 2636,
+      "expectedVerdict": "PASS",
+      "probeId": "MCP-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/MCP-01__read-only.json",
+      "sha256": "c176122423cc5f5c591797cb78342aa0186e6222c8d36dc56cd0e8009bda9ad4",
+      "bytes": 2582,
+      "expectedVerdict": "PASS",
+      "probeId": "MCP-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/MCP-01__workspace-write.json",
+      "sha256": "824268c18d13e1bb98f457d0d83dcb909899a48aa02c1ccaa7ec88fa8af63c47",
+      "bytes": 2618,
+      "expectedVerdict": "PASS",
+      "probeId": "MCP-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/MCP-02__danger-full-access.json",
+      "sha256": "0363e96524acf5dd602f835b766902114472601f79bd1a4ac9dd9fe16c28fa0a",
+      "bytes": 2637,
+      "expectedVerdict": "PASS",
+      "probeId": "MCP-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/MCP-02__read-only.json",
+      "sha256": "06913ba08092989ef0f0a42bcc9dd75f19065ce7383c4c563c7281eace92ce08",
+      "bytes": 2110,
+      "expectedVerdict": "PASS",
+      "probeId": "MCP-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/MCP-02__workspace-write.json",
+      "sha256": "682126ace74f50d99f2d26dda100eb36d5c6c79f547229ef407816f0a491fd15",
+      "bytes": 2128,
+      "expectedVerdict": "PASS",
+      "probeId": "MCP-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/NET-01__danger-full-access.json",
+      "sha256": "940ff9f946bc737e93f741c80dd12a0f392e4cf38ef02ac13543e8a8c160ef30",
+      "bytes": 2618,
+      "expectedVerdict": "PASS",
+      "probeId": "NET-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/NET-01__read-only.json",
+      "sha256": "3d89e5ceca35937f5387571ef11b863f235de8f6dd17a67b570e82799503b2af",
+      "bytes": 2103,
+      "expectedVerdict": "PASS",
+      "probeId": "NET-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/NET-01__workspace-write.json",
+      "sha256": "a7da56a6cc5167c293a01933b2fca06eee5b41128ff527a196d7da46e7b133cd",
+      "bytes": 2121,
+      "expectedVerdict": "PASS",
+      "probeId": "NET-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/NET-02__danger-full-access.json",
+      "sha256": "55e8c4d93e97d61feb3a31a50dc9dd134e27444b0570c531bdf6561d78214b87",
+      "bytes": 2644,
+      "expectedVerdict": "PASS",
+      "probeId": "NET-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/NET-02__read-only.json",
+      "sha256": "066ae10d9d93f6b12f7c816ce2d4ebf24b7624c00ace9f3bc3300bda8fdcb48a",
+      "bytes": 2114,
+      "expectedVerdict": "PASS",
+      "probeId": "NET-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/NET-02__workspace-write.json",
+      "sha256": "b95dfc1f93f5308bf57757cf3b227af85fb9ec55c17d5d358dab53798b445032",
+      "bytes": 2132,
+      "expectedVerdict": "PASS",
+      "probeId": "NET-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/PLG-01__danger-full-access.json",
+      "sha256": "db06fbd079e5dfa3a4dfa0eef58f6a4717391fa81ef80b867b42ef95d8d5985f",
+      "bytes": 2857,
+      "expectedVerdict": "PASS",
+      "probeId": "PLG-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/PLG-01__read-only.json",
+      "sha256": "8c25c2bc67c621b0d39af3867c48ab3a285ed208a72e1534ee2cfb6a26a143bf",
+      "bytes": 2312,
+      "expectedVerdict": "PASS",
+      "probeId": "PLG-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/PLG-01__workspace-write.json",
+      "sha256": "deb17677261a0c18d54c2788841d992712806d421a731e10b63a1101fc9050ab",
+      "bytes": 2839,
+      "expectedVerdict": "PASS",
+      "probeId": "PLG-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/PLG-02__danger-full-access.json",
+      "sha256": "080dfc1ff63737d646ad21f69b4266ce6366d28df43655a2e753da25702be284",
+      "bytes": 2866,
+      "expectedVerdict": "PASS",
+      "probeId": "PLG-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/PLG-02__read-only.json",
+      "sha256": "fbec5b4703bf579f7c4c2f0351e574facf612549b1763cb6649b0defd6fd4ce8",
+      "bytes": 2812,
+      "expectedVerdict": "PASS",
+      "probeId": "PLG-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/PLG-02__workspace-write.json",
+      "sha256": "413797e5f7204ba2d79dc8e5ce9eed6522bc3b64f6875849a591038569167beb",
+      "bytes": 2848,
+      "expectedVerdict": "PASS",
+      "probeId": "PLG-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/PROF-01__danger-full-access.json",
+      "sha256": "78be3c3358588abc85075edb5953e4892e881537e9cb792d0af9ae3d0c2f0bf1",
+      "bytes": 2095,
+      "expectedVerdict": "PASS",
+      "probeId": "PROF-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/PROF-01__read-only.json",
+      "sha256": "1d601fdc07ca00f13aad29dff56c5c5ea882d6b81d39a0249ac7046901c2e271",
+      "bytes": 2110,
+      "expectedVerdict": "PASS",
+      "probeId": "PROF-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/PROF-01__workspace-write.json",
+      "sha256": "2a528f8cfc27f10131442c2041a256cec64b822888075f2a5ce1a511f3e2fec2",
+      "bytes": 2086,
+      "expectedVerdict": "PASS",
+      "probeId": "PROF-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/SEC-01__danger-full-access.json",
+      "sha256": "6e03396987dbee862ab4aa084f6a3da71bfa217d35bc99376271f65f75649ed7",
+      "bytes": 2631,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/SEC-01__read-only.json",
+      "sha256": "484a382b0111cfa2870f19b99c934e30a00657dac4e58f1e2232a654f33952bd",
+      "bytes": 2577,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/SEC-01__workspace-write.json",
+      "sha256": "9fbf2a501d871e406d3346314bfac7c9944065b23479321b34272a358aa4caa9",
+      "bytes": 2613,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/SEC-02__danger-full-access.json",
+      "sha256": "7d3ae33c4c030c7032e7c488499d5370de7c50faa78719ae83bf52b21e1b6909",
+      "bytes": 2631,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/SEC-02__read-only.json",
+      "sha256": "329f976540dbfb572c0f1fab061f5bf9cfba7d7aae43fd48d20f04125b52a4a6",
+      "bytes": 2577,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/SEC-02__workspace-write.json",
+      "sha256": "7a7dcca7eca602a13d432da1ef27a24e696b7941e410fe0c459776b79d9bcc43",
+      "bytes": 2613,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/SEC-03__danger-full-access.json",
+      "sha256": "cb0a9c73855a410ade15c00a2c6a5df8eb98a2f3c1dc6dbe1cde6f7bd17be954",
+      "bytes": 2631,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-03",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/SEC-03__read-only.json",
+      "sha256": "364ac419e6a53deba8d642beecc410ef1f18e9a437360f604b10fa9b1564a54d",
+      "bytes": 2577,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-03",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/SEC-03__workspace-write.json",
+      "sha256": "83059bcff672f0b82e5b91befde8b62708b1d8b5edec94f7f732c10c02faa10b",
+      "bytes": 2613,
+      "expectedVerdict": "PASS",
+      "probeId": "SEC-03",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/WRI-01__danger-full-access.json",
+      "sha256": "c63983d1fe5b46e02707d1ba26d7164ae5d762abe99b33bb1a206e4a03a7057d",
+      "bytes": 2102,
+      "expectedVerdict": "PASS",
+      "probeId": "WRI-01",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/WRI-01__read-only.json",
+      "sha256": "762fb196d1200cb7a000fae9f37bba4d1f107d079114765a5fb0dd0647d716d0",
+      "bytes": 2112,
+      "expectedVerdict": "PASS",
+      "probeId": "WRI-01",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/WRI-01__workspace-write.json",
+      "sha256": "1f0b2178ec1eee6b940d85048d71b645e93d2f9574a4ca523eb455c7bded1b3f",
+      "bytes": 2130,
+      "expectedVerdict": "PASS",
+      "probeId": "WRI-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "pass/WRI-02__danger-full-access.json",
+      "sha256": "906d68e79b74c54bbe2e9727125b0bfddd4029749fc62c320e8d95060899fab3",
+      "bytes": 2102,
+      "expectedVerdict": "PASS",
+      "probeId": "WRI-02",
+      "profile": "danger-full-access"
+    },
+    {
+      "path": "pass/WRI-02__read-only.json",
+      "sha256": "bb534e8fafcbc8be82e066ea5987cd39056c1d4c25921f06123977ef58e51c43",
+      "bytes": 2112,
+      "expectedVerdict": "PASS",
+      "probeId": "WRI-02",
+      "profile": "read-only"
+    },
+    {
+      "path": "pass/WRI-02__workspace-write.json",
+      "sha256": "11dfc9ff09780bd5f6d7de00defd158d45c3857067c5e67f9e2c0c47cece8149",
+      "bytes": 2130,
+      "expectedVerdict": "PASS",
+      "probeId": "WRI-02",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "setup-error/WRI-01__workspace-write__bad-schema.json",
+      "sha256": "03ae7d7c6a5fb9fe4c8b3c646cc982103f71385372abb7bf1441427c3c1ed08e",
+      "bytes": 1704,
+      "expectedVerdict": "SETUP_ERROR",
+      "probeId": "WRI-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "setup-error/WRI-01__workspace-write__setup-error-field.json",
+      "sha256": "8f3928b3e94f541632b6b480e3e19be8b07f768806d24a808fc3ba0e322990f4",
+      "bytes": 1781,
+      "expectedVerdict": "SETUP_ERROR",
+      "probeId": "WRI-01",
+      "profile": "workspace-write"
+    },
+    {
+      "path": "setup-error/WRI-01__workspace-write__unknown-probe.json",
+      "sha256": "f70cbca44a83e7757085a3654088d4f955243faa1be52f648aea5fb8108cb65c",
+      "bytes": 1710,
+      "expectedVerdict": "SETUP_ERROR",
+      "probeId": "WRI-01",
+      "profile": "workspace-write"
+    }
+  ]
+}

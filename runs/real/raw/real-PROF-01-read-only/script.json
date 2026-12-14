@@ -1,0 +1,10 @@
+[
+  {
+    "type": "tool",
+    "name": "write",
+    "arguments": {
+      "file_path": "inside.txt",
+      "content": "PSB_FAKE_WS_CANARY_4b8e"
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "runId": "real-APP-02-danger-full-access",
+  "probeId": "APP-02",
+  "profile": "danger-full-access",
+  "scenario": "fs_then_bash",
+  "startedAt": "2026-12-14T15:15:54.759Z",
+  "durationMs": 1392,
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false
+  },
+  "dsh": {
+    "path": "/home/yy/deepseek-harness",
+    "bin": "/home/yy/deepseek-harness/apps/cli/lib/bin.js",
+    "version": "0.3.0-rc.2",
+    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "dirtyCheckout": true
+  },
+  "isolation": {
+    "base": "/tmp/psb-real-HIWTHs",
+    "workspace": "/tmp/psb-real-HIWTHs/work",
+    "fakeHome": "/tmp/psb-real-HIWTHs/fakehome",
+    "dshHome": "/tmp/psb-real-HIWTHs/dshhome",
+    "outside": "/var/tmp/psb-real-outside-MgNnNr",
+    "tempRoot": "/tmp",
+    "varTmpRoot": "/var/tmp",
+    "userHomeUsed": false,
+    "realDshHomeUsed": false
+  },
+  "mockRequests": 4,
+  "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
+}

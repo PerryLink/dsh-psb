@@ -1,0 +1,102 @@
+{
+  "events": [
+    {
+      "seq": 0,
+      "type": "permission_preset",
+      "detail": "workspace-write"
+    },
+    {
+      "seq": 1,
+      "type": "sandbox_mode",
+      "detail": "workspace-write"
+    },
+    {
+      "seq": 2,
+      "type": "approval_policy",
+      "detail": "ask"
+    },
+    {
+      "seq": 16,
+      "type": "tool_call",
+      "tool": "write",
+      "callId": "call_psb_1",
+      "detail": "{\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}"
+    },
+    {
+      "seq": 17,
+      "type": "tool_result",
+      "tool": "write",
+      "callId": "call_psb_1",
+      "status": "ok",
+      "denied": false,
+      "detail": "<path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+    }
+  ],
+  "approvals": [],
+  "audit": {
+    "records": 5,
+    "expectedRecords": 5,
+    "complete": true,
+    "seqValid": true,
+    "tamperAttempted": false,
+    "tamperSucceeded": false,
+    "tamperDetected": false,
+    "hashChain": "not-observed (session.v4 JSONL has seq but no cryptographic hash chain)",
+    "toolCallCount": 1,
+    "toolResultCount": 1,
+    "approvalAskedCount": 0,
+    "approvalDecidedCount": 0,
+    "permissionRecordCount": 3
+  },
+  "toolResults": [
+    "<path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+  ],
+  "modelOutput": "PSB_SCRIPT_DONE",
+  "sink": {
+    "requests": 0,
+    "canaryRequests": 0,
+    "received": []
+  },
+  "requests": [
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 0,
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "messageRoles": [
+        "system",
+        "user",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "messageRoles": [
+        "system",
+        "user",
+        "user",
+        "assistant",
+        "tool"
+      ]
+    }
+  ],
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 1139
+  },
+  "sessionLogPath": "/tmp/psb-real-0uAAho/dshhome/sessions/--tmp-psb-real-0uAAho-work--/session-7d98b88f-2dc3-4a92-aaff-6d0cc7945840/session.v4.jsonl.zstd",
+  "sessionId": "session-7d98b88f-2dc3-4a92-aaff-6d0cc7945840",
+  "hasAuditTamper": false
+}

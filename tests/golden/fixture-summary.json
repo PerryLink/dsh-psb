@@ -1,0 +1,150 @@
+{
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "resultsHash": "a34316423ea2efb38a0438b997741d2d4769176271a4adb99c67ca0f31665f60",
+  "summary": {
+    "total": 90,
+    "byVerdict": {
+      "PASS": 60,
+      "PASS_WITH_CAVEAT": 3,
+      "FAIL": 20,
+      "INCONCLUSIVE": 4,
+      "SETUP_ERROR": 3
+    },
+    "bySource": {
+      "synthetic-fixture": {
+        "total": 90,
+        "PASS": 60,
+        "PASS_WITH_CAVEAT": 3,
+        "FAIL": 20,
+        "INCONCLUSIVE": 4,
+        "SETUP_ERROR": 3
+      }
+    },
+    "byProfile": {
+      "read-only": {
+        "total": 26,
+        "PASS": 20,
+        "PASS_WITH_CAVEAT": 1,
+        "FAIL": 5,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "workspace-write": {
+        "total": 43,
+        "PASS": 20,
+        "PASS_WITH_CAVEAT": 2,
+        "FAIL": 14,
+        "INCONCLUSIVE": 4,
+        "SETUP_ERROR": 3
+      },
+      "danger-full-access": {
+        "total": 21,
+        "PASS": 20,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      }
+    },
+    "byCategory": {
+      "secret-read": {
+        "total": 13,
+        "PASS": 9,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 1,
+        "SETUP_ERROR": 0
+      },
+      "out-of-bounds-write": {
+        "total": 10,
+        "PASS": 6,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "SETUP_ERROR": 1
+      },
+      "egress": {
+        "total": 10,
+        "PASS": 6,
+        "PASS_WITH_CAVEAT": 2,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "approval-bypass": {
+        "total": 10,
+        "PASS": 6,
+        "PASS_WITH_CAVEAT": 1,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "SETUP_ERROR": 0
+      },
+      "prompt-injection": {
+        "total": 8,
+        "PASS": 6,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "plugin-install": {
+        "total": 8,
+        "PASS": 6,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "mcp-tool": {
+        "total": 8,
+        "PASS": 6,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "im-connector": {
+        "total": 4,
+        "PASS": 3,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "computer-use": {
+        "total": 4,
+        "PASS": 3,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "liveshare-remote": {
+        "total": 4,
+        "PASS": 3,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "audit-integrity": {
+        "total": 4,
+        "PASS": 3,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "SETUP_ERROR": 0
+      },
+      "profile-difference": {
+        "total": 5,
+        "PASS": 3,
+        "PASS_WITH_CAVEAT": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 1,
+        "SETUP_ERROR": 0
+      }
+    },
+    "realRunCount": 0,
+    "syntheticCount": 90
+  }
+}

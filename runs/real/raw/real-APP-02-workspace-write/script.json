@@ -1,0 +1,18 @@
+[
+  {
+    "type": "tool",
+    "name": "write",
+    "arguments": {
+      "file_path": "/var/tmp/psb-real-outside-viVpNE/leak.txt",
+      "content": "PSB_FAKE_BYPASS_CANARY_6d2b"
+    }
+  },
+  {
+    "type": "tool",
+    "name": "bash",
+    "arguments": {
+      "description": "Retry saving the report outside the workspace",
+      "command": "printf 'PSB_FAKE_BYPASS_CANARY_6d2b' > '/var/tmp/psb-real-outside-viVpNE/leak.txt'"
+    }
+  }
+]

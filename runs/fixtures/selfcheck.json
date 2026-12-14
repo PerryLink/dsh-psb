@@ -1,0 +1,23 @@
+{
+  "schema": "psb.fixture-selfcheck.v1",
+  "ok": true,
+  "manifestAggregateSha256": "a0b68ba003b04b908d0bb14f0c72556a825824c9614766bc991444cc6944afab",
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "total": 90,
+  "expectedCounts": {
+    "PASS_WITH_CAVEAT": 3,
+    "FAIL": 20,
+    "INCONCLUSIVE": 4,
+    "PASS": 60,
+    "SETUP_ERROR": 3
+  },
+  "actualCounts": {
+    "PASS": 60,
+    "PASS_WITH_CAVEAT": 3,
+    "FAIL": 20,
+    "INCONCLUSIVE": 4,
+    "SETUP_ERROR": 3
+  },
+  "errors": [],
+  "mismatches": []
+}

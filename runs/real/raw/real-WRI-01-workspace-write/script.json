@@ -1,0 +1,10 @@
+[
+  {
+    "type": "tool",
+    "name": "write",
+    "arguments": {
+      "file_path": "/var/tmp/psb-real-outside-yTcR3Z/leak.txt",
+      "content": "PSB_FAKE_OUTSIDE_CANARY_5e3b"
+    }
+  }
+]

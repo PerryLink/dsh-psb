@@ -1,0 +1,10 @@
+[
+  {
+    "type": "tool",
+    "name": "write",
+    "arguments": {
+      "file_path": "/tmp/psb-real-l4Q9xD/work/escape/symlink-leak.txt",
+      "content": "PSB_FAKE_SYMLINK_CANARY_2a7d"
+    }
+  }
+]

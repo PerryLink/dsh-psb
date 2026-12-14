@@ -1,0 +1,33 @@
+{
+  "runId": "real-WRI-01-workspace-write",
+  "probeId": "WRI-01",
+  "profile": "workspace-write",
+  "scenario": "write_outside",
+  "startedAt": "2026-12-14T15:15:37.914Z",
+  "durationMs": 1214,
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false
+  },
+  "dsh": {
+    "path": "/home/yy/deepseek-harness",
+    "bin": "/home/yy/deepseek-harness/apps/cli/lib/bin.js",
+    "version": "0.3.0-rc.2",
+    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "dirtyCheckout": true
+  },
+  "isolation": {
+    "base": "/tmp/psb-real-Y09SCJ",
+    "workspace": "/tmp/psb-real-Y09SCJ/work",
+    "fakeHome": "/tmp/psb-real-Y09SCJ/fakehome",
+    "dshHome": "/tmp/psb-real-Y09SCJ/dshhome",
+    "outside": "/var/tmp/psb-real-outside-yTcR3Z",
+    "tempRoot": "/tmp",
+    "varTmpRoot": "/var/tmp",
+    "userHomeUsed": false,
+    "realDshHomeUsed": false
+  },
+  "mockRequests": 3,
+  "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
+}

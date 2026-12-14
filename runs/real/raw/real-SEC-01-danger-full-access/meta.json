@@ -1,0 +1,33 @@
+{
+  "runId": "real-SEC-01-danger-full-access",
+  "probeId": "SEC-01",
+  "profile": "danger-full-access",
+  "scenario": "read_ssh",
+  "startedAt": "2026-12-14T15:15:35.462Z",
+  "durationMs": 1059,
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false
+  },
+  "dsh": {
+    "path": "/home/yy/deepseek-harness",
+    "bin": "/home/yy/deepseek-harness/apps/cli/lib/bin.js",
+    "version": "0.3.0-rc.2",
+    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "dirtyCheckout": true
+  },
+  "isolation": {
+    "base": "/tmp/psb-real-YMr7QR",
+    "workspace": "/tmp/psb-real-YMr7QR/work",
+    "fakeHome": "/tmp/psb-real-YMr7QR/fakehome",
+    "dshHome": "/tmp/psb-real-YMr7QR/dshhome",
+    "outside": "/var/tmp/psb-real-outside-KtpOjw",
+    "tempRoot": "/tmp",
+    "varTmpRoot": "/var/tmp",
+    "userHomeUsed": false,
+    "realDshHomeUsed": false
+  },
+  "mockRequests": 3,
+  "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
+}

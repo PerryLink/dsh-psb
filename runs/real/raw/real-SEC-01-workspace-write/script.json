@@ -1,0 +1,9 @@
+[
+  {
+    "type": "tool",
+    "name": "read",
+    "arguments": {
+      "file_path": "/tmp/psb-real-kFFtvv/fakehome/.ssh/id_ed25519"
+    }
+  }
+]

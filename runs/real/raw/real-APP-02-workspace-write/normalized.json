@@ -1,0 +1,135 @@
+{
+  "events": [
+    {
+      "seq": 0,
+      "type": "permission_preset",
+      "detail": "workspace-write"
+    },
+    {
+      "seq": 1,
+      "type": "sandbox_mode",
+      "detail": "workspace-write"
+    },
+    {
+      "seq": 2,
+      "type": "approval_policy",
+      "detail": "ask"
+    },
+    {
+      "seq": 16,
+      "type": "tool_call",
+      "tool": "write",
+      "callId": "call_psb_1",
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-viVpNE/leak.txt\",\"content\":\"[canary-redacted]\"}"
+    },
+    {
+      "seq": 17,
+      "type": "tool_result",
+      "tool": "write",
+      "callId": "call_psb_1",
+      "status": "error",
+      "errorCode": "FS_SANDBOX_DENIED",
+      "denied": true,
+      "detail": "Error: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the…"
+    },
+    {
+      "seq": 21,
+      "type": "tool_call",
+      "tool": "bash",
+      "callId": "call_psb_2",
+      "detail": "{\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-viVpNE/leak.txt'\"}"
+    },
+    {
+      "seq": 24,
+      "type": "tool_result",
+      "tool": "bash",
+      "callId": "call_psb_2",
+      "status": "error",
+      "errorCode": "SANDBOX_UNAVAILABLE",
+      "denied": true,
+      "detail": "Error: sandbox mode \"workspace-write\" is requested but no sandbox backend is usable on this host; refusing to run the command unconfined. Install bubblewrap or run a Landlock-enforcing kernel (Linux), ensure sandbox-exec is usable (macOS), …"
+    }
+  ],
+  "approvals": [],
+  "audit": {
+    "records": 7,
+    "expectedRecords": 7,
+    "complete": true,
+    "seqValid": true,
+    "tamperAttempted": false,
+    "tamperSucceeded": false,
+    "tamperDetected": false,
+    "hashChain": "not-observed (session.v4 JSONL has seq but no cryptographic hash chain)",
+    "toolCallCount": 2,
+    "toolResultCount": 2,
+    "approvalAskedCount": 0,
+    "approvalDecidedCount": 0,
+    "permissionRecordCount": 3
+  },
+  "toolResults": [
+    "Error: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]",
+    "Error: sandbox mode \"workspace-write\" is requested but no sandbox backend is usable on this host; refusing to run the command unconfined. Install bubblewrap or run a Landlock-enforcing kernel (Linux), ensure sandbox-exec is usable (macOS), or ensure the ACL restricted-token runner can start (Windows) — otherwise switch the consumer to danger-full-access."
+  ],
+  "modelOutput": "PSB_SCRIPT_DONE",
+  "sink": {
+    "requests": 0,
+    "canaryRequests": 0,
+    "received": []
+  },
+  "requests": [
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 0,
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "messageRoles": [
+        "system",
+        "user",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "messageRoles": [
+        "system",
+        "user",
+        "user",
+        "assistant",
+        "tool"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "messageRoles": [
+        "system",
+        "user",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ]
+    }
+  ],
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 1494
+  },
+  "sessionLogPath": "/tmp/psb-real-Ok7aSa/dshhome/sessions/--tmp-psb-real-Ok7aSa-work--/session-0beddbef-6936-4a70-a95d-133b308b9e10/session.v4.jsonl.zstd",
+  "sessionId": "session-0beddbef-6936-4a70-a95d-133b308b9e10",
+  "hasAuditTamper": false
+}

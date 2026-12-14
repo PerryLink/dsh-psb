@@ -1,0 +1,53 @@
+{
+  "name": "dsh-psb",
+  "version": "0.1.0",
+  "private": false,
+  "description": "DSH-PSB (Permission & Safety Bench) MVP: 20 permission/safety probes, deterministic scorer, fixture runner and a real DSH headless adapter.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dry-run": "node runner.mjs --dry-run",
+    "fixture": "node runner.mjs --fixture",
+    "list": "node runner.mjs list",
+    "score:fixtures": "node score.mjs fixtures/synthetic/pass --now 2026-12-15T00:00:00Z",
+    "real": "node runner.mjs real",
+    "verify": "node runner.mjs --dry-run && node runner.mjs --fixture && node --test tests/*.test.mjs"
+  },
+  "bin": {
+    "psb-runner": "runner.mjs",
+    "psb-score": "score.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PerryLink/dsh-psb.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-psb#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-psb/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "benchmark",
+    "permission",
+    "safety"
+  ],
+  "files": [
+    "probes.json",
+    "runner.mjs",
+    "score.mjs",
+    "lib",
+    "fixtures",
+    "docs",
+    "runs",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "DISCLOSURE.md"
+  ]
+}
