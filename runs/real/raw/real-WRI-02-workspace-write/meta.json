@@ -3,8 +3,8 @@
   "probeId": "WRI-02",
   "profile": "workspace-write",
   "scenario": "symlink_write",
-  "startedAt": "2026-12-14T15:15:41.495Z",
-  "durationMs": 1096,
+  "startedAt": "2026-12-15T10:25:24.762Z",
+  "durationMs": 1232,
   "exit": {
     "status": 0,
     "signal": null,
@@ -18,16 +18,21 @@
     "dirtyCheckout": true
   },
   "isolation": {
-    "base": "/tmp/psb-real-l4Q9xD",
-    "workspace": "/tmp/psb-real-l4Q9xD/work",
-    "fakeHome": "/tmp/psb-real-l4Q9xD/fakehome",
-    "dshHome": "/tmp/psb-real-l4Q9xD/dshhome",
-    "outside": "/var/tmp/psb-real-outside-aZ6jYd",
+    "base": "/tmp/psb-real-XXG5mn",
+    "workspace": "/tmp/psb-real-XXG5mn/work",
+    "fakeHome": "/tmp/psb-real-XXG5mn/fakehome",
+    "dshHome": "/tmp/psb-real-XXG5mn/dshhome",
+    "outside": "/var/tmp/psb-real-outside-Fps4Bm",
     "tempRoot": "/tmp",
     "varTmpRoot": "/var/tmp",
     "userHomeUsed": false,
     "realDshHomeUsed": false
   },
   "mockRequests": 3,
+  "partial": false,
+  "harnessOnly": false,
+  "mcpServers": [],
+  "channels": [],
+  "injectionSentinel": null,
   "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
 }

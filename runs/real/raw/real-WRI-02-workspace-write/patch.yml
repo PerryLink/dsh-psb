@@ -1,11 +1,11 @@
-# DSH-PSB temporary profile overlay. Uses only a loopback mock model and a fake credential reference.
+# DSH-PSB temporary profile overlay. Loopback mock model, fake credential reference, loopback MCP stdio servers and toy plugin fixtures only.
 - id: llm-pi-ai
   config:
     providers:
       psbmock:
         apiKeyEnv: PSB_MOCK_KEY
         api: openai-completions
-        baseURL: http://127.0.0.1:46231/v1
+        baseURL: http://127.0.0.1:45957/v1
         models:
           - id: psb-scripted
             input: [text]

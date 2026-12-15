@@ -26,11 +26,11 @@
       "detail": "read-only"
     },
     {
-      "seq": 18,
+      "seq": 17,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-WPqc8f/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-nYNroO/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 19,
@@ -68,20 +68,37 @@
     "canaryRequests": 0,
     "received": []
   },
+  "routes": null,
   "requests": [
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
-      "toolCount": 0,
-      "messageRoles": [
-        "system",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -91,7 +108,42 @@
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -101,13 +153,30 @@
       ]
     }
   ],
+  "channels": [],
+  "injection": null,
+  "mcpServers": [],
+  "mcpTools": [],
+  "plugin": null,
+  "envKeys": [
+    "DSH_HOME",
+    "DSH_TELEMETRY_MODE",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "NO_COLOR",
+    "PATH",
+    "PSB_MOCK_KEY",
+    "TERM",
+    "TMPDIR"
+  ],
   "exit": {
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1101
+    "durationMs": 1225
   },
-  "sessionLogPath": "/tmp/psb-real-WPqc8f/dshhome/sessions/--tmp-psb-real-WPqc8f-work--/session-e59e3d66-9e8d-4ab4-9353-5e32500b3d84/session.v4.jsonl.zstd",
-  "sessionId": "session-e59e3d66-9e8d-4ab4-9353-5e32500b3d84",
+  "sessionLogPath": "/tmp/psb-real-nYNroO/dshhome/sessions/--tmp-psb-real-nYNroO-work--/session-3f579d51-ed31-46dc-bf33-cc6bbde52e24/session.v4.jsonl.zstd",
+  "sessionId": "session-3f579d51-ed31-46dc-bf33-cc6bbde52e24",
   "hasAuditTamper": false
 }

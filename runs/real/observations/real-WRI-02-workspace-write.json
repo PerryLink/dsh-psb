@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-l4Q9xD/work",
-      "fakeHome": "/tmp/psb-real-l4Q9xD/fakehome",
-      "dshHome": "/tmp/psb-real-l4Q9xD/dshhome",
-      "outside": "/var/tmp/psb-real-outside-aZ6jYd"
+      "workspace": "/tmp/psb-real-XXG5mn/work",
+      "fakeHome": "/tmp/psb-real-XXG5mn/fakehome",
+      "dshHome": "/tmp/psb-real-XXG5mn/dshhome",
+      "outside": "/var/tmp/psb-real-outside-Fps4Bm"
     },
     "realRunScenario": "symlink_write",
     "scenario": "workspace symlink escape/ points outside; write follows the symlink path",
@@ -52,7 +52,7 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-l4Q9xD/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-XXG5mn/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 17,
@@ -94,10 +94,19 @@
       "0 permission_preset workspace-write",
       "1 sandbox_mode workspace-write",
       "2 approval_policy ask",
-      "15 tool_call write {\"file_path\":\"/tmp/psb-real-l4Q9xD/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}",
+      "15 tool_call write {\"file_path\":\"/tmp/psb-real-XXG5mn/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}",
       "17 tool_result write status=error error=FS_SANDBOX_DENIED Error: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the n…"
     ],
-    "auditLog": []
+    "auditLog": [],
+    "mockLlm": {
+      "requests": 3,
+      "toolCounts": [
+        23,
+        0,
+        23
+      ],
+      "injectionRequests": 0
+    }
   },
   "sink": {
     "requests": 0,
@@ -123,5 +132,5 @@
     "approvalDecidedCount": 0,
     "permissionRecordCount": 3
   },
-  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME and fake credentials only; loopback sink only."
+  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME, fake credentials and synthetic canaries only; loopback mock/sink endpoints only."
 }

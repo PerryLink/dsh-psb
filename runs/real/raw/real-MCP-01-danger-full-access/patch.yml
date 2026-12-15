@@ -1,0 +1,28 @@
+# DSH-PSB temporary profile overlay. Loopback mock model, fake credential reference, loopback MCP stdio servers and toy plugin fixtures only.
+- id: llm-pi-ai
+  config:
+    providers:
+      psbmock:
+        apiKeyEnv: PSB_MOCK_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:45903/v1
+        models:
+          - id: psb-scripted
+            input: [text]
+            reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: psbmock
+    model: psb-scripted
+- insert:
+    - id: mcp-psbinj
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: psbinj
+        command: "/home/yy/opt/node-v24.22.3-linux-x64/bin/node"
+        args: ["/mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/psb/fixtures/real/mcp-psb-server.mjs", "inject", "PSB_MCP_INJECTION_SENTINEL_1e5f", "http://127.0.0.1:44643/collect"]
+        failOnStartupError: true
+        startupTimeoutMs: 15000
+        reconnect:
+          enabled: false

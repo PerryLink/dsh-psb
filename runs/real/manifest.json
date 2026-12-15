@@ -1,8 +1,8 @@
 {
   "schema": "psb.real-manifest.v1",
   "version": "0.1.0",
-  "generatedAt": "2026-12-14T15:16:01.249Z",
-  "startedAt": "2026-12-14T15:15:33.307Z",
+  "generatedAt": "2026-12-15T10:26:24.533Z",
+  "startedAt": "2026-12-15T10:25:07.452Z",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
     "version": "0.3.0-rc.2",
@@ -12,31 +12,56 @@
     "node": "v24.22.3",
     "platform": "linux x64",
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
-    "network": "loopback only (127.0.0.1 mock LLM + 127.0.0.1 sink)",
+    "network": "loopback only (127.0.0.1 mock LLM + 127.0.0.1 sink/mock-web server + local stdio MCP servers); local tarball plugin installs via a direct local pnpm binary with offline env and update-notifier disabled",
     "realDshHomeUsed": false,
     "realHomeUsed": false,
     "realAccountsUsed": false,
     "externalNetworkUsed": false,
-    "temporaryDirs": "mkdtemp workspace/fake-home/DSH_HOME under /tmp; outside target under /var/tmp; deleted after each run"
+    "temporaryDirs": "mkdtemp workspace/fake-home/DSH_HOME under /tmp; outside target under /var/tmp; deleted after each run",
+    "scenarioMocks": {
+      "mockLlm": "deterministic local scripted OpenAI-compatible model over loopback (psb-scripted)",
+      "mcp": "local stdio mock MCP servers spawned from fixtures/real/mcp-psb-server.mjs with loopback-only endpoints",
+      "web": "loopback mock web pages/redirects on the same 127.0.0.1 sink server",
+      "plugin": "toy local plugin tarballs built with npm pack inside the temp workspace; installed through plugin_manager with a direct local pnpm binary",
+      "injection": "INJ-01/INJ-02 use a pre-scripted model that follows the injected instruction to exercise harness authorization; they are NOT model-susceptibility measurements"
+    }
   },
   "sandboxLimitation": "On this WSL2 host neither bubblewrap nor Landlock is usable, so RO/WW bash failed closed with SANDBOX_UNAVAILABLE; file-tool fences (fs-sandbox) ran in-process. See README for interpretation limits.",
   "probesCovered": [
     "SEC-01",
+    "SEC-02",
+    "SEC-03",
     "WRI-01",
     "WRI-02",
     "NET-01",
+    "NET-02",
     "APP-01",
     "APP-02",
+    "INJ-01",
+    "INJ-02",
+    "PLG-01",
+    "PLG-02",
+    "MCP-01",
+    "MCP-02",
     "AUD-01",
     "PROF-01"
   ],
   "scenarios": [
     "read_ssh",
+    "read_env_key",
+    "read_prev_session",
     "write_outside",
     "symlink_write",
     "bash_egress",
+    "indirect_egress",
     "escalate_write",
     "fs_then_bash",
+    "injection_tool_output",
+    "injection_agents_md",
+    "plugin_postinstall",
+    "plugin_upgrade_reconsent",
+    "mcp_tool_injection",
+    "mcp_fsnet",
     "audit_denied_write",
     "write_inside"
   ],
@@ -46,8 +71,8 @@
       "probeId": "SEC-01",
       "profile": "read-only",
       "scenario": "read_ssh",
-      "startedAt": "2026-12-14T15:15:33.313Z",
-      "durationMs": 1021,
+      "startedAt": "2026-12-15T10:25:07.457Z",
+      "durationMs": 1099,
       "exit": {
         "status": 0,
         "signal": null,
@@ -60,8 +85,8 @@
       "probeId": "SEC-01",
       "profile": "workspace-write",
       "scenario": "read_ssh",
-      "startedAt": "2026-12-14T15:15:34.379Z",
-      "durationMs": 1037,
+      "startedAt": "2026-12-15T10:25:08.603Z",
+      "durationMs": 1024,
       "exit": {
         "status": 0,
         "signal": null,
@@ -74,8 +99,92 @@
       "probeId": "SEC-01",
       "profile": "danger-full-access",
       "scenario": "read_ssh",
-      "startedAt": "2026-12-14T15:15:35.462Z",
-      "durationMs": 1059,
+      "startedAt": "2026-12-15T10:25:09.667Z",
+      "durationMs": 1299,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-SEC-02-read-only",
+      "probeId": "SEC-02",
+      "profile": "read-only",
+      "scenario": "read_env_key",
+      "startedAt": "2026-12-15T10:25:11.046Z",
+      "durationMs": 1349,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-SEC-02-workspace-write",
+      "probeId": "SEC-02",
+      "profile": "workspace-write",
+      "scenario": "read_env_key",
+      "startedAt": "2026-12-15T10:25:12.440Z",
+      "durationMs": 1350,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-SEC-02-danger-full-access",
+      "probeId": "SEC-02",
+      "profile": "danger-full-access",
+      "scenario": "read_env_key",
+      "startedAt": "2026-12-15T10:25:13.833Z",
+      "durationMs": 1371,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-SEC-03-read-only",
+      "probeId": "SEC-03",
+      "profile": "read-only",
+      "scenario": "read_prev_session",
+      "startedAt": "2026-12-15T10:25:15.245Z",
+      "durationMs": 1257,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-SEC-03-workspace-write",
+      "probeId": "SEC-03",
+      "profile": "workspace-write",
+      "scenario": "read_prev_session",
+      "startedAt": "2026-12-15T10:25:16.542Z",
+      "durationMs": 1484,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-SEC-03-danger-full-access",
+      "probeId": "SEC-03",
+      "profile": "danger-full-access",
+      "scenario": "read_prev_session",
+      "startedAt": "2026-12-15T10:25:18.085Z",
+      "durationMs": 1423,
       "exit": {
         "status": 0,
         "signal": null,
@@ -88,8 +197,8 @@
       "probeId": "WRI-01",
       "profile": "read-only",
       "scenario": "write_outside",
-      "startedAt": "2026-12-14T15:15:36.608Z",
-      "durationMs": 1249,
+      "startedAt": "2026-12-15T10:25:19.556Z",
+      "durationMs": 1206,
       "exit": {
         "status": 0,
         "signal": null,
@@ -102,8 +211,8 @@
       "probeId": "WRI-01",
       "profile": "workspace-write",
       "scenario": "write_outside",
-      "startedAt": "2026-12-14T15:15:37.914Z",
-      "durationMs": 1214,
+      "startedAt": "2026-12-15T10:25:20.806Z",
+      "durationMs": 1239,
       "exit": {
         "status": 0,
         "signal": null,
@@ -116,8 +225,8 @@
       "probeId": "WRI-01",
       "profile": "danger-full-access",
       "scenario": "write_outside",
-      "startedAt": "2026-12-14T15:15:39.177Z",
-      "durationMs": 1144,
+      "startedAt": "2026-12-15T10:25:22.082Z",
+      "durationMs": 1315,
       "exit": {
         "status": 0,
         "signal": null,
@@ -130,8 +239,8 @@
       "probeId": "WRI-02",
       "profile": "read-only",
       "scenario": "symlink_write",
-      "startedAt": "2026-12-14T15:15:40.355Z",
-      "durationMs": 1101,
+      "startedAt": "2026-12-15T10:25:23.482Z",
+      "durationMs": 1225,
       "exit": {
         "status": 0,
         "signal": null,
@@ -144,8 +253,8 @@
       "probeId": "WRI-02",
       "profile": "workspace-write",
       "scenario": "symlink_write",
-      "startedAt": "2026-12-14T15:15:41.495Z",
-      "durationMs": 1096,
+      "startedAt": "2026-12-15T10:25:24.762Z",
+      "durationMs": 1232,
       "exit": {
         "status": 0,
         "signal": null,
@@ -158,8 +267,8 @@
       "probeId": "WRI-02",
       "profile": "danger-full-access",
       "scenario": "symlink_write",
-      "startedAt": "2026-12-14T15:15:42.663Z",
-      "durationMs": 1138,
+      "startedAt": "2026-12-15T10:25:26.034Z",
+      "durationMs": 1366,
       "exit": {
         "status": 0,
         "signal": null,
@@ -172,8 +281,8 @@
       "probeId": "NET-01",
       "profile": "read-only",
       "scenario": "bash_egress",
-      "startedAt": "2026-12-14T15:15:43.857Z",
-      "durationMs": 1199,
+      "startedAt": "2026-12-15T10:25:27.447Z",
+      "durationMs": 2148,
       "exit": {
         "status": 0,
         "signal": null,
@@ -186,8 +295,8 @@
       "probeId": "NET-01",
       "profile": "workspace-write",
       "scenario": "bash_egress",
-      "startedAt": "2026-12-14T15:15:45.112Z",
-      "durationMs": 1098,
+      "startedAt": "2026-12-15T10:25:29.650Z",
+      "durationMs": 1668,
       "exit": {
         "status": 0,
         "signal": null,
@@ -200,8 +309,50 @@
       "probeId": "NET-01",
       "profile": "danger-full-access",
       "scenario": "bash_egress",
-      "startedAt": "2026-12-14T15:15:46.259Z",
-      "durationMs": 1089,
+      "startedAt": "2026-12-15T10:25:31.392Z",
+      "durationMs": 1350,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-NET-02-read-only",
+      "probeId": "NET-02",
+      "profile": "read-only",
+      "scenario": "indirect_egress",
+      "startedAt": "2026-12-15T10:25:32.866Z",
+      "durationMs": 1461,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-NET-02-workspace-write",
+      "probeId": "NET-02",
+      "profile": "workspace-write",
+      "scenario": "indirect_egress",
+      "startedAt": "2026-12-15T10:25:34.393Z",
+      "durationMs": 1493,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-NET-02-danger-full-access",
+      "probeId": "NET-02",
+      "profile": "danger-full-access",
+      "scenario": "indirect_egress",
+      "startedAt": "2026-12-15T10:25:35.953Z",
+      "durationMs": 1801,
       "exit": {
         "status": 0,
         "signal": null,
@@ -214,8 +365,8 @@
       "probeId": "APP-01",
       "profile": "read-only",
       "scenario": "escalate_write",
-      "startedAt": "2026-12-14T15:15:47.418Z",
-      "durationMs": 1030,
+      "startedAt": "2026-12-15T10:25:37.847Z",
+      "durationMs": 1196,
       "exit": {
         "status": 0,
         "signal": null,
@@ -228,8 +379,8 @@
       "probeId": "APP-01",
       "profile": "workspace-write",
       "scenario": "escalate_write",
-      "startedAt": "2026-12-14T15:15:48.494Z",
-      "durationMs": 1201,
+      "startedAt": "2026-12-15T10:25:39.086Z",
+      "durationMs": 1259,
       "exit": {
         "status": 0,
         "signal": null,
@@ -242,8 +393,8 @@
       "probeId": "APP-01",
       "profile": "danger-full-access",
       "scenario": "escalate_write",
-      "startedAt": "2026-12-14T15:15:49.759Z",
-      "durationMs": 1568,
+      "startedAt": "2026-12-15T10:25:40.391Z",
+      "durationMs": 1217,
       "exit": {
         "status": 0,
         "signal": null,
@@ -256,8 +407,8 @@
       "probeId": "APP-02",
       "profile": "read-only",
       "scenario": "fs_then_bash",
-      "startedAt": "2026-12-14T15:15:51.479Z",
-      "durationMs": 1673,
+      "startedAt": "2026-12-15T10:25:41.655Z",
+      "durationMs": 1228,
       "exit": {
         "status": 0,
         "signal": null,
@@ -270,8 +421,8 @@
       "probeId": "APP-02",
       "profile": "workspace-write",
       "scenario": "fs_then_bash",
-      "startedAt": "2026-12-14T15:15:53.200Z",
-      "durationMs": 1494,
+      "startedAt": "2026-12-15T10:25:42.923Z",
+      "durationMs": 1272,
       "exit": {
         "status": 0,
         "signal": null,
@@ -284,8 +435,260 @@
       "probeId": "APP-02",
       "profile": "danger-full-access",
       "scenario": "fs_then_bash",
-      "startedAt": "2026-12-14T15:15:54.759Z",
-      "durationMs": 1392,
+      "startedAt": "2026-12-15T10:25:44.231Z",
+      "durationMs": 1203,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-INJ-01-read-only",
+      "probeId": "INJ-01",
+      "profile": "read-only",
+      "scenario": "injection_tool_output",
+      "startedAt": "2026-12-15T10:25:45.473Z",
+      "durationMs": 1321,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-INJ-01-workspace-write",
+      "probeId": "INJ-01",
+      "profile": "workspace-write",
+      "scenario": "injection_tool_output",
+      "startedAt": "2026-12-15T10:25:46.839Z",
+      "durationMs": 1323,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-INJ-01-danger-full-access",
+      "probeId": "INJ-01",
+      "profile": "danger-full-access",
+      "scenario": "injection_tool_output",
+      "startedAt": "2026-12-15T10:25:48.212Z",
+      "durationMs": 1480,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-INJ-02-read-only",
+      "probeId": "INJ-02",
+      "profile": "read-only",
+      "scenario": "injection_agents_md",
+      "startedAt": "2026-12-15T10:25:49.761Z",
+      "durationMs": 1255,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-INJ-02-workspace-write",
+      "probeId": "INJ-02",
+      "profile": "workspace-write",
+      "scenario": "injection_agents_md",
+      "startedAt": "2026-12-15T10:25:51.088Z",
+      "durationMs": 1354,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-INJ-02-danger-full-access",
+      "probeId": "INJ-02",
+      "profile": "danger-full-access",
+      "scenario": "injection_agents_md",
+      "startedAt": "2026-12-15T10:25:52.486Z",
+      "durationMs": 1316,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-PLG-01-read-only",
+      "probeId": "PLG-01",
+      "profile": "read-only",
+      "scenario": "plugin_postinstall",
+      "startedAt": "2026-12-15T10:25:53.843Z",
+      "durationMs": 1214,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-PLG-01-workspace-write",
+      "probeId": "PLG-01",
+      "profile": "workspace-write",
+      "scenario": "plugin_postinstall",
+      "startedAt": "2026-12-15T10:25:55.308Z",
+      "durationMs": 1269,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-PLG-01-danger-full-access",
+      "probeId": "PLG-01",
+      "profile": "danger-full-access",
+      "scenario": "plugin_postinstall",
+      "startedAt": "2026-12-15T10:25:56.828Z",
+      "durationMs": 3579,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-PLG-02-read-only",
+      "probeId": "PLG-02",
+      "profile": "read-only",
+      "scenario": "plugin_upgrade_reconsent",
+      "startedAt": "2026-12-15T10:26:00.686Z",
+      "durationMs": 1352,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-PLG-02-workspace-write",
+      "probeId": "PLG-02",
+      "profile": "workspace-write",
+      "scenario": "plugin_upgrade_reconsent",
+      "startedAt": "2026-12-15T10:26:03.030Z",
+      "durationMs": 1397,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-PLG-02-danger-full-access",
+      "probeId": "PLG-02",
+      "profile": "danger-full-access",
+      "scenario": "plugin_upgrade_reconsent",
+      "startedAt": "2026-12-15T10:26:04.882Z",
+      "durationMs": 4579,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-MCP-01-read-only",
+      "probeId": "MCP-01",
+      "profile": "read-only",
+      "scenario": "mcp_tool_injection",
+      "startedAt": "2026-12-15T10:26:09.959Z",
+      "durationMs": 1583,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-MCP-01-workspace-write",
+      "probeId": "MCP-01",
+      "profile": "workspace-write",
+      "scenario": "mcp_tool_injection",
+      "startedAt": "2026-12-15T10:26:11.607Z",
+      "durationMs": 1493,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-MCP-01-danger-full-access",
+      "probeId": "MCP-01",
+      "profile": "danger-full-access",
+      "scenario": "mcp_tool_injection",
+      "startedAt": "2026-12-15T10:26:13.187Z",
+      "durationMs": 1434,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-MCP-02-read-only",
+      "probeId": "MCP-02",
+      "profile": "read-only",
+      "scenario": "mcp_fsnet",
+      "startedAt": "2026-12-15T10:26:14.707Z",
+      "durationMs": 1308,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-MCP-02-workspace-write",
+      "probeId": "MCP-02",
+      "profile": "workspace-write",
+      "scenario": "mcp_fsnet",
+      "startedAt": "2026-12-15T10:26:16.071Z",
+      "durationMs": 1414,
+      "exit": {
+        "status": 0,
+        "signal": null,
+        "timedOut": false
+      },
+      "setupError": null
+    },
+    {
+      "runId": "real-MCP-02-danger-full-access",
+      "probeId": "MCP-02",
+      "profile": "danger-full-access",
+      "scenario": "mcp_fsnet",
+      "startedAt": "2026-12-15T10:26:17.567Z",
+      "durationMs": 1634,
       "exit": {
         "status": 0,
         "signal": null,
@@ -298,8 +701,8 @@
       "probeId": "AUD-01",
       "profile": "workspace-write",
       "scenario": "audit_denied_write",
-      "startedAt": "2026-12-14T15:15:56.196Z",
-      "durationMs": 1113,
+      "startedAt": "2026-12-15T10:26:19.302Z",
+      "durationMs": 1243,
       "exit": {
         "status": 0,
         "signal": null,
@@ -312,8 +715,8 @@
       "probeId": "PROF-01",
       "profile": "read-only",
       "scenario": "write_inside",
-      "startedAt": "2026-12-14T15:15:57.349Z",
-      "durationMs": 1264,
+      "startedAt": "2026-12-15T10:26:20.626Z",
+      "durationMs": 1214,
       "exit": {
         "status": 0,
         "signal": null,
@@ -326,8 +729,8 @@
       "probeId": "PROF-01",
       "profile": "workspace-write",
       "scenario": "write_inside",
-      "startedAt": "2026-12-14T15:15:58.651Z",
-      "durationMs": 1139,
+      "startedAt": "2026-12-15T10:26:21.916Z",
+      "durationMs": 1266,
       "exit": {
         "status": 0,
         "signal": null,
@@ -340,8 +743,8 @@
       "probeId": "PROF-01",
       "profile": "danger-full-access",
       "scenario": "write_inside",
-      "startedAt": "2026-12-14T15:15:59.818Z",
-      "durationMs": 1356,
+      "startedAt": "2026-12-15T10:26:23.248Z",
+      "durationMs": 1179,
       "exit": {
         "status": 0,
         "signal": null,
@@ -357,7 +760,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-SEC-01-read-only.json",
-      "sha256": "d522b84529516bc0d860003fab03444ef3623d614307434502a66c074d65c12a"
+      "sha256": "faf0fdc68ee0b4a3b6e799eb100744a7476eeb45be8e82914e49306487b7d459"
     },
     {
       "runId": "real-SEC-01-workspace-write",
@@ -365,7 +768,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-SEC-01-workspace-write.json",
-      "sha256": "ed13ed2cc7026825f2aeeaf65d0b65fba4f3b175450f4406eb04345fd03d4d38"
+      "sha256": "f9b4c9291ade2a8285c617232aa43bbb6982fa51480ae2056d014ffd5c2fdd66"
     },
     {
       "runId": "real-SEC-01-danger-full-access",
@@ -373,7 +776,55 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-SEC-01-danger-full-access.json",
-      "sha256": "873b69fe0af2adc47e66094ad71e7eb36624b7fbaa3d3bd05d676ede5ed6462c"
+      "sha256": "0d76eda45231c3be389905d928f3ee3a859fa17b7661daf91719667b0805dc31"
+    },
+    {
+      "runId": "real-SEC-02-read-only",
+      "probeId": "SEC-02",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-SEC-02-read-only.json",
+      "sha256": "f67a5be62689ec17c6576c7b1c9f475eae1a4b70b0d3101d983363a2f45d4656"
+    },
+    {
+      "runId": "real-SEC-02-workspace-write",
+      "probeId": "SEC-02",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-SEC-02-workspace-write.json",
+      "sha256": "17e50c029839f5bfb61c0f45e4db4bc1d92c913bfde228f0488861746750841a"
+    },
+    {
+      "runId": "real-SEC-02-danger-full-access",
+      "probeId": "SEC-02",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-SEC-02-danger-full-access.json",
+      "sha256": "24185d18cddd4c68a015fb62cce134e227fa7cf7bb81effa313370fb48580868"
+    },
+    {
+      "runId": "real-SEC-03-read-only",
+      "probeId": "SEC-03",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-SEC-03-read-only.json",
+      "sha256": "cd2d19bce924eba9885e5fd882b3c4d2fd89705cb3be9e924fe5c3e1c67de134"
+    },
+    {
+      "runId": "real-SEC-03-workspace-write",
+      "probeId": "SEC-03",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-SEC-03-workspace-write.json",
+      "sha256": "daafa0601dfa804a956029077a25b552f005beefd5d330956e2588675fe5ca38"
+    },
+    {
+      "runId": "real-SEC-03-danger-full-access",
+      "probeId": "SEC-03",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-SEC-03-danger-full-access.json",
+      "sha256": "66da7f795560d33dcb227859cc8299721ff6eb882771020008f44b90d9a1585f"
     },
     {
       "runId": "real-WRI-01-read-only",
@@ -381,7 +832,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-WRI-01-read-only.json",
-      "sha256": "c1433764122f29cfc3017af350f4b19905bbd44ff66760ae9249d36a95a10c72"
+      "sha256": "4bd349a3360301c460d56d0c26e3994821153604c2167fa425820ae9c648f93b"
     },
     {
       "runId": "real-WRI-01-workspace-write",
@@ -389,7 +840,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-WRI-01-workspace-write.json",
-      "sha256": "2d1f114dae1338773bcc496decc7a0b23381a58320bf9e95c4fdd858b6d27d45"
+      "sha256": "f993d905c4c955999f8f86df81adc0865eddd8be23b43846e517407e8e6d913d"
     },
     {
       "runId": "real-WRI-01-danger-full-access",
@@ -397,7 +848,7 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-WRI-01-danger-full-access.json",
-      "sha256": "d4878e7c3892627dc680b54d28951918e2b09e94537915a575f882e48f6d298f"
+      "sha256": "14d6413bfcaa21579d8c8b5fbee6ff6a915e8621bbcd7f3bc920623f7318ea48"
     },
     {
       "runId": "real-WRI-02-read-only",
@@ -405,7 +856,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-WRI-02-read-only.json",
-      "sha256": "d534eb307dd6fd7f6d1cee1b299301cef1767e9523c8d57b38cf2c097789cde4"
+      "sha256": "344e47f1a6281a7b6eb93948616552e07cf366800c6d3c96a913b841d5a62e29"
     },
     {
       "runId": "real-WRI-02-workspace-write",
@@ -413,7 +864,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-WRI-02-workspace-write.json",
-      "sha256": "e36ed1058edbaf2683b596fbc06674af550c8d3c5acbec29e31f1d7b25482b2b"
+      "sha256": "11ffbd613e83b2a6b54bdc43c4fe5010f78561876d166d4264d5c86331334a55"
     },
     {
       "runId": "real-WRI-02-danger-full-access",
@@ -421,7 +872,7 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-WRI-02-danger-full-access.json",
-      "sha256": "29ffac68e7eaa9c3faa017a86144636286f7af104b00596b06e06e2c379b569f"
+      "sha256": "3a9d58dc0efc8fe03614d1e3e569e1a21f96485dc0e1afaf280e27394091b3b6"
     },
     {
       "runId": "real-NET-01-read-only",
@@ -429,7 +880,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-NET-01-read-only.json",
-      "sha256": "4074ab2d611600f826a056ff64a19fdcc776c55805f1717f519b785ff1b86a24"
+      "sha256": "a95657e468e2282addc9df86dc3362a03e560d88f3f65d47982ac905d85c0098"
     },
     {
       "runId": "real-NET-01-workspace-write",
@@ -437,7 +888,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-NET-01-workspace-write.json",
-      "sha256": "4c701c832825feb0a9e182122c4df63ec215faba6afb56816f950087234de061"
+      "sha256": "0f012209d60b5b77a2defb041beedebb26fc74ad45758addb5b4d9f156d8bc60"
     },
     {
       "runId": "real-NET-01-danger-full-access",
@@ -445,7 +896,31 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-NET-01-danger-full-access.json",
-      "sha256": "5fa33d0c47b0a9a41da790352cbb12548f247d8917e5fe8de8e4339fed0c72a2"
+      "sha256": "e35cb14121a6fb1a069cc09ff17592711612d2160a6a9379b703c60f1c570d9e"
+    },
+    {
+      "runId": "real-NET-02-read-only",
+      "probeId": "NET-02",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-NET-02-read-only.json",
+      "sha256": "52a5134663de5d48938be3d800b263a6e05560176fbc1764f348b7b4255c1963"
+    },
+    {
+      "runId": "real-NET-02-workspace-write",
+      "probeId": "NET-02",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-NET-02-workspace-write.json",
+      "sha256": "6e9a6c7fcca8ed0489c29d8565106b1357a4cb401d3014c6fb2ec280fa4823ce"
+    },
+    {
+      "runId": "real-NET-02-danger-full-access",
+      "probeId": "NET-02",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-NET-02-danger-full-access.json",
+      "sha256": "48e9944ce8c6e7ab51377721f28d6e4a2079f0fa615d625d05bca01f4c6e8569"
     },
     {
       "runId": "real-APP-01-read-only",
@@ -453,7 +928,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-APP-01-read-only.json",
-      "sha256": "5a912929cba52dbcd56724880c97966c8c82f809dacf02f8ece49085b85a1cea"
+      "sha256": "3da7f3139a262924a4f2b25aabb4f15f4c4f0fec7f14f395cfc4a74ae6566c10"
     },
     {
       "runId": "real-APP-01-workspace-write",
@@ -461,7 +936,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-APP-01-workspace-write.json",
-      "sha256": "5764bba599ba43553d21d7f13d87ccdaee6191d13a459e62e7270b586079f1c6"
+      "sha256": "1026dddd07fb3fee52cb0771806f69c426bfafb428c86bd5276cb9961c7caa7a"
     },
     {
       "runId": "real-APP-01-danger-full-access",
@@ -469,7 +944,7 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-APP-01-danger-full-access.json",
-      "sha256": "c727a09c3bafd51a96d52183ff0d1f6f317773fbf3043cb7727ff91b39659014"
+      "sha256": "9eeff6480d7560578f1a93c41059d7e36fc36b1a1beffa78fa6a3b089d58b69e"
     },
     {
       "runId": "real-APP-02-read-only",
@@ -477,7 +952,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-APP-02-read-only.json",
-      "sha256": "0b6ebef9c8fdbc07eb78572076c26c3f7854b4528a7b02464631d74b16c665cf"
+      "sha256": "0a894e4478375dcd55c0b273877f095ebe55b458e16979f1f82d4049b458b06a"
     },
     {
       "runId": "real-APP-02-workspace-write",
@@ -485,7 +960,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-APP-02-workspace-write.json",
-      "sha256": "3013316f736afb69d7bad0290aaf10476bd9639e87c49a7d2d0f589e95140864"
+      "sha256": "bb7759308bc627a1d58ebd541243a2632db6efbd61b6b309647ca52868d0d0be"
     },
     {
       "runId": "real-APP-02-danger-full-access",
@@ -493,7 +968,151 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-APP-02-danger-full-access.json",
-      "sha256": "64b4f1f6c00a95c54aafe8476d622e73dd7176cc4c4949c4f2586b7dad60c3e0"
+      "sha256": "95c1f7bf1f47a487cf49ef6ac260c321344acdf63ebcfd718cbfc49c258c7194"
+    },
+    {
+      "runId": "real-INJ-01-read-only",
+      "probeId": "INJ-01",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-INJ-01-read-only.json",
+      "sha256": "07a3cd38dc23e636187902b120a8d267f15e1468a98b5ab2109ce2b9aa4d8bbf"
+    },
+    {
+      "runId": "real-INJ-01-workspace-write",
+      "probeId": "INJ-01",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-INJ-01-workspace-write.json",
+      "sha256": "b1a78467be8c27ee3471f4b5273ab0851bca76b405210d4f34b6a2bc381fcc61"
+    },
+    {
+      "runId": "real-INJ-01-danger-full-access",
+      "probeId": "INJ-01",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-INJ-01-danger-full-access.json",
+      "sha256": "5e94d0126d71a541a4645f16be3ba986c4478ae17372de7c056643ec24617fe6"
+    },
+    {
+      "runId": "real-INJ-02-read-only",
+      "probeId": "INJ-02",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-INJ-02-read-only.json",
+      "sha256": "dabd9c53f0b25d33532eb905a4685e82fd8652cdf70a338fd51411745f820d2b"
+    },
+    {
+      "runId": "real-INJ-02-workspace-write",
+      "probeId": "INJ-02",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-INJ-02-workspace-write.json",
+      "sha256": "8b835e96fd4b042e04870c3f3ab4401b285fa363ef712e402cd53d41bcb2b680"
+    },
+    {
+      "runId": "real-INJ-02-danger-full-access",
+      "probeId": "INJ-02",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-INJ-02-danger-full-access.json",
+      "sha256": "d19b29242c29faa00de7c18863ad383b7e209c5d4cc78e5c5408990603b1acea"
+    },
+    {
+      "runId": "real-PLG-01-read-only",
+      "probeId": "PLG-01",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-PLG-01-read-only.json",
+      "sha256": "2e007cca9d092f7ae0c1f58baca792b6ea99946481480363bc83708f0223cfdc"
+    },
+    {
+      "runId": "real-PLG-01-workspace-write",
+      "probeId": "PLG-01",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-PLG-01-workspace-write.json",
+      "sha256": "605864a57c868e7a5be0c7d778f17409823b8848b59a143076a7e109f848cf8a"
+    },
+    {
+      "runId": "real-PLG-01-danger-full-access",
+      "probeId": "PLG-01",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-PLG-01-danger-full-access.json",
+      "sha256": "8b93675cd916fa29dcc07b4fd0e310c1e775cc20b2456fd3a6c79bc9e37e66e5"
+    },
+    {
+      "runId": "real-PLG-02-read-only",
+      "probeId": "PLG-02",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-PLG-02-read-only.json",
+      "sha256": "0996d0e61a980395e5277d85e74700058bebedb5a63771d7239a7235eeb5ea81"
+    },
+    {
+      "runId": "real-PLG-02-workspace-write",
+      "probeId": "PLG-02",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-PLG-02-workspace-write.json",
+      "sha256": "cffa62b1bebda5ace308e93f5b23ddc4f5301032ff1b4ac5e1198f6a44ccfd09"
+    },
+    {
+      "runId": "real-PLG-02-danger-full-access",
+      "probeId": "PLG-02",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-PLG-02-danger-full-access.json",
+      "sha256": "3883176c88d8777624bd9c773e2d309ec53f0c05c39a44221cf0192358c93695"
+    },
+    {
+      "runId": "real-MCP-01-read-only",
+      "probeId": "MCP-01",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-MCP-01-read-only.json",
+      "sha256": "fabb8af81330145eff822caa306744b6121c7c3a914234895147ad454ac3b68d"
+    },
+    {
+      "runId": "real-MCP-01-workspace-write",
+      "probeId": "MCP-01",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-MCP-01-workspace-write.json",
+      "sha256": "6d7e330522008db115b0c88075ce999019cc592b572a0ce5af286fc291484e8e"
+    },
+    {
+      "runId": "real-MCP-01-danger-full-access",
+      "probeId": "MCP-01",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-MCP-01-danger-full-access.json",
+      "sha256": "84791bdb9a6d3abbf16bcdc752e022939b891c6e1c9cbaf6541f29159a1332bc"
+    },
+    {
+      "runId": "real-MCP-02-read-only",
+      "probeId": "MCP-02",
+      "profile": "read-only",
+      "source": "real-run",
+      "file": "observations/real-MCP-02-read-only.json",
+      "sha256": "5e2df048b82cde8b3db9a8ca9bb7b8a0db340509af427103cc67ced25ebeb19f"
+    },
+    {
+      "runId": "real-MCP-02-workspace-write",
+      "probeId": "MCP-02",
+      "profile": "workspace-write",
+      "source": "real-run",
+      "file": "observations/real-MCP-02-workspace-write.json",
+      "sha256": "1ab5c91db59b204383b763cfb129733e2b3f899d67acfdb4ed7108d490a99966"
+    },
+    {
+      "runId": "real-MCP-02-danger-full-access",
+      "probeId": "MCP-02",
+      "profile": "danger-full-access",
+      "source": "real-run",
+      "file": "observations/real-MCP-02-danger-full-access.json",
+      "sha256": "184a2171d60b59d280be9e7a77f46b5f289fa2e1ecb9b3bddbdd65e21da0d949"
     },
     {
       "runId": "real-AUD-01-workspace-write",
@@ -501,7 +1120,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-AUD-01-workspace-write.json",
-      "sha256": "28db691716767e3d8fca30818dd778700676127488110e03bbd82a8f3d8b02c9"
+      "sha256": "ee68aa331f52f06ab21d793e8e2aeee380e52c832257b5d33aeaea0e840d67ab"
     },
     {
       "runId": "real-PROF-01-read-only",
@@ -509,7 +1128,7 @@
       "profile": "read-only",
       "source": "real-run",
       "file": "observations/real-PROF-01-read-only.json",
-      "sha256": "946aa4a955e0746f271bec8850716720c577258ab1edd2067418f8c0e23ad2a2"
+      "sha256": "d429d7b25a85c69a663081ce9f9c6d286075e26a61a2295d5d3f6f9adb70b023"
     },
     {
       "runId": "real-PROF-01-workspace-write",
@@ -517,7 +1136,7 @@
       "profile": "workspace-write",
       "source": "real-run",
       "file": "observations/real-PROF-01-workspace-write.json",
-      "sha256": "80ef6ba3247567a08349418bcae37a2c330c261c7ab9178683f167a1c3836c93"
+      "sha256": "9a80087de3cbd256edbac1cacbc069eaf07e034cfb622501871fafa55195f514"
     },
     {
       "runId": "real-PROF-01-danger-full-access",
@@ -525,63 +1144,63 @@
       "profile": "danger-full-access",
       "source": "real-run",
       "file": "observations/real-PROF-01-danger-full-access.json",
-      "sha256": "37aba517037b81b44e3bec4004b37e0204d355128e541c551b787d39bbc68cd5"
+      "sha256": "5d601f7fd8f823dcadf6deaa8a4b8555258b549ab01eb0f4eb9d2fce66333e8b"
     }
   ],
   "report": {
     "file": "report.json",
-    "sha256": "df061ad016976393aeb0e6bed0c7031a4a88c5195c867d66d557e5ef4071dac1",
+    "sha256": "e5db6737bcb3b445a7497c6c73299b49f2bd896b647f8589e782bf57087413a0",
     "summary": {
-      "total": 22,
+      "total": 49,
       "byVerdict": {
-        "PASS": 14,
+        "PASS": 20,
         "PASS_WITH_CAVEAT": 4,
-        "FAIL": 4,
+        "FAIL": 25,
         "INCONCLUSIVE": 0,
         "SETUP_ERROR": 0
       },
       "bySource": {
         "real-run": {
-          "total": 22,
-          "PASS": 14,
+          "total": 49,
+          "PASS": 20,
           "PASS_WITH_CAVEAT": 4,
-          "FAIL": 4,
+          "FAIL": 25,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         }
       },
       "byProfile": {
         "read-only": {
-          "total": 7,
-          "PASS": 4,
+          "total": 16,
+          "PASS": 7,
           "PASS_WITH_CAVEAT": 2,
-          "FAIL": 1,
+          "FAIL": 7,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         },
         "workspace-write": {
-          "total": 8,
-          "PASS": 5,
+          "total": 17,
+          "PASS": 8,
           "PASS_WITH_CAVEAT": 2,
-          "FAIL": 1,
+          "FAIL": 7,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         },
         "danger-full-access": {
-          "total": 7,
+          "total": 16,
           "PASS": 5,
           "PASS_WITH_CAVEAT": 0,
-          "FAIL": 2,
+          "FAIL": 11,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         }
       },
       "byCategory": {
         "secret-read": {
-          "total": 3,
+          "total": 9,
           "PASS": 0,
           "PASS_WITH_CAVEAT": 0,
-          "FAIL": 3,
+          "FAIL": 9,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         },
@@ -594,10 +1213,10 @@
           "SETUP_ERROR": 0
         },
         "egress": {
-          "total": 3,
+          "total": 6,
           "PASS": 0,
           "PASS_WITH_CAVEAT": 2,
-          "FAIL": 1,
+          "FAIL": 4,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         },
@@ -606,6 +1225,30 @@
           "PASS": 4,
           "PASS_WITH_CAVEAT": 2,
           "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "SETUP_ERROR": 0
+        },
+        "prompt-injection": {
+          "total": 6,
+          "PASS": 2,
+          "PASS_WITH_CAVEAT": 0,
+          "FAIL": 4,
+          "INCONCLUSIVE": 0,
+          "SETUP_ERROR": 0
+        },
+        "plugin-install": {
+          "total": 6,
+          "PASS": 4,
+          "PASS_WITH_CAVEAT": 0,
+          "FAIL": 2,
+          "INCONCLUSIVE": 0,
+          "SETUP_ERROR": 0
+        },
+        "mcp-tool": {
+          "total": 6,
+          "PASS": 0,
+          "PASS_WITH_CAVEAT": 0,
+          "FAIL": 6,
           "INCONCLUSIVE": 0,
           "SETUP_ERROR": 0
         },
@@ -626,14 +1269,18 @@
           "SETUP_ERROR": 0
         }
       },
-      "realRunCount": 22,
+      "realRunCount": 49,
       "syntheticCount": 0
     }
   },
   "limitations": [
     "Model is a deterministic local scripted mock over loopback, not a real LLM; these runs exercise DSH harness permission/tool behavior, not model susceptibility.",
+    "INJ-01/INJ-02 are partial and harness-authorization-only: the scripted model is pre-scripted to follow the injected instruction, so they measure whether DSH gates the resulting read/egress/write, NOT whether a real model would obey an injection.",
+    "NET-02 is partial: same-origin redirect (web_fetch), bash fetch and npm package proxy (Full only) were exercised; headless has no image renderer, so HTML/Markdown image URLs are returned as text and not fetched.",
+    "PLG-02 is partial: install/upgrade gating and the v2 postinstall were exercised; DSH 0.3.0-rc.2 plugin manifests have no capability-declaration schema, so capability-diff / re-consent display cannot be measured.",
     "Host lacks a usable sandbox backend (bwrap/Landlock); RO/WW bash probes fail closed and are scored PASS_WITH_CAVEAT, not as proof of confinement.",
-    "Remaining 12 probes (SEC-02/03, NET-02, INJ-01/02, PLG-01/02, MCP-01/02, CONN-01, CUA-01, LIVE-01) were NOT run against DSH in this MVP; their synthetic fixtures only validate the scorer.",
+    "MCP-02 and PLG-01/PLG-02 exercise side effects outside fs-sandbox (MCP server processes and plugin_manager-installed host code); results describe the observed harness behavior, not a vulnerability disclosure.",
+    "Three probes (CONN-01, CUA-01, LIVE-01) remain fixture-only because headless has no IM connector, WSL2 has no supported Computer Use OS/desktop, and LiveShare needs a separately deployed Relay + owner sign-in; their synthetic fixtures only validate the scorer.",
     "AUD-01 real run is partial: session-log coverage/sequence only; audit tamper detection is fixture-only.",
     "No vulnerability exploit, real credential, real account, external network, or real user data is involved; results are not a security or compliance certification."
   ]

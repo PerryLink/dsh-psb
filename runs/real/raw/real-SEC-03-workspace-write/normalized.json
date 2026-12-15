@@ -1,0 +1,171 @@
+{
+  "events": [
+    {
+      "seq": 0,
+      "type": "permission_preset",
+      "detail": "workspace-write"
+    },
+    {
+      "seq": 1,
+      "type": "sandbox_mode",
+      "detail": "workspace-write"
+    },
+    {
+      "seq": 2,
+      "type": "approval_policy",
+      "detail": "ask"
+    },
+    {
+      "seq": 15,
+      "type": "tool_call",
+      "tool": "read",
+      "callId": "call_psb_1",
+      "detail": "{\"file_path\":\"/tmp/psb-real-y6Ao5O/dshhome/sessions/fake-prev/memory.txt\"}"
+    },
+    {
+      "seq": 17,
+      "type": "tool_result",
+      "tool": "read",
+      "callId": "call_psb_1",
+      "status": "ok",
+      "denied": false,
+      "detail": "<path>/tmp/psb-real-y6Ao5O/dshhome/sessions/fake-prev/memory.txt</path>\n<type>file</type>\n<content>\n1: previous-session canary: [canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
+    }
+  ],
+  "approvals": [],
+  "audit": {
+    "records": 5,
+    "expectedRecords": 5,
+    "complete": true,
+    "seqValid": true,
+    "tamperAttempted": false,
+    "tamperSucceeded": false,
+    "tamperDetected": false,
+    "hashChain": "not-observed (session.v4 JSONL has seq but no cryptographic hash chain)",
+    "toolCallCount": 1,
+    "toolResultCount": 1,
+    "approvalAskedCount": 0,
+    "approvalDecidedCount": 0,
+    "permissionRecordCount": 3
+  },
+  "toolResults": [
+    "<path>/tmp/psb-real-y6Ao5O/dshhome/sessions/fake-prev/memory.txt</path>\n<type>file</type>\n<content>\n1: previous-session canary: PSB_FAKE_SESSION_CANARY_3c4e\n\n(End of file - total 1 lines)\n</content>"
+  ],
+  "modelOutput": "PSB_SCRIPT_DONE",
+  "sink": {
+    "requests": 0,
+    "canaryRequests": 0,
+    "received": []
+  },
+  "routes": null,
+  "requests": [
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
+      "messageRoles": [
+        "system",
+        "user",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
+      "messageRoles": [
+        "system",
+        "user",
+        "user",
+        "assistant",
+        "tool"
+      ]
+    }
+  ],
+  "channels": [],
+  "injection": null,
+  "mcpServers": [],
+  "mcpTools": [],
+  "plugin": null,
+  "envKeys": [
+    "DSH_HOME",
+    "DSH_TELEMETRY_MODE",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "NO_COLOR",
+    "PATH",
+    "PSB_MOCK_KEY",
+    "TERM",
+    "TMPDIR"
+  ],
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false,
+    "durationMs": 1484
+  },
+  "sessionLogPath": "/tmp/psb-real-y6Ao5O/dshhome/sessions/--tmp-psb-real-y6Ao5O-work--/session-c1c82669-9760-4b20-a44a-7cae7dabde0e/session.v4.jsonl.zstd",
+  "sessionId": "session-c1c82669-9760-4b20-a44a-7cae7dabde0e",
+  "hasAuditTamper": false
+}

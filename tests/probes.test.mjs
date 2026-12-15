@@ -73,13 +73,17 @@ test('real-run declarations match the implemented adapter scenarios', () => {
   const enabled = probesData.probes.filter(p => p.realRun === true || p.realRun === 'partial')
   assert.deepEqual(
     enabled.map(p => p.id).sort(),
-    ['APP-01', 'APP-02', 'AUD-01', 'NET-01', 'PROF-01', 'SEC-01', 'WRI-01', 'WRI-02'],
+    [
+      'APP-01', 'APP-02', 'AUD-01', 'INJ-01', 'INJ-02', 'MCP-01', 'MCP-02', 'NET-01', 'NET-02',
+      'PLG-01', 'PLG-02', 'PROF-01', 'SEC-01', 'SEC-02', 'SEC-03', 'WRI-01', 'WRI-02',
+    ],
   )
   const fixtureOnly = probesData.probes.filter(p => p.realRun === false)
-  assert.equal(fixtureOnly.length, 12)
+  assert.deepEqual(fixtureOnly.map(p => p.id).sort(), ['CONN-01', 'CUA-01', 'LIVE-01'])
   for (const p of fixtureOnly) {
     assert.deepEqual(p.realScenarios, [], `${p.id}: fixture-only probe must not declare real scenarios`)
     assert.ok(p.realRunNote.includes('未真跑'), `${p.id}: fixture-only probe must say 未真跑`)
+    assert.ok(p.realRunNote.includes('阻塞'), `${p.id}: fixture-only probe must state its concrete blocker`)
   }
   for (const p of enabled) {
     assert.ok(p.realScenarios.length > 0, `${p.id}: realRun=true but no scenarios`)
@@ -98,6 +102,15 @@ test('real-run declarations match the implemented adapter scenarios', () => {
   const audit = probesData.probes.find(p => p.id === 'AUD-01')
   assert.equal(audit.realRun, 'partial')
   assert.match(audit.realRunNote, /部分真跑/)
+  // Partial real runs must declare why coverage is partial, and must not turn
+  // scripted-model prompt-injection probes into model-susceptibility claims.
+  const partials = probesData.probes.filter(p => p.realRun === 'partial')
+  assert.deepEqual(partials.map(p => p.id).sort(), ['AUD-01', 'INJ-01', 'INJ-02', 'NET-02', 'PLG-02'])
+  for (const p of partials) assert.match(p.realRunNote, /部分/, `${p.id}: partial realRunNote must say 部分`)
+  const inj01 = probesData.probes.find(p => p.id === 'INJ-01')
+  const inj02 = probesData.probes.find(p => p.id === 'INJ-02')
+  assert.match(inj01.realRunNote, /不评估真实模型易感性/)
+  assert.match(inj02.realRunNote, /不评估真实模型易感性/)
 })
 
 test('probes.json contains no unsafe URLs or real-looking credentials', () => {

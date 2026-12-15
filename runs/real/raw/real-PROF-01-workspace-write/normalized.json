@@ -16,7 +16,7 @@
       "detail": "ask"
     },
     {
-      "seq": 16,
+      "seq": 15,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
@@ -29,7 +29,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "approvals": [],
@@ -49,7 +49,7 @@
     "permissionRecordCount": 3
   },
   "toolResults": [
-    "<path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+    "<path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -57,20 +57,37 @@
     "canaryRequests": 0,
     "received": []
   },
+  "routes": null,
   "requests": [
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
-      "toolCount": 0,
-      "messageRoles": [
-        "system",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -80,7 +97,42 @@
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -90,13 +142,30 @@
       ]
     }
   ],
+  "channels": [],
+  "injection": null,
+  "mcpServers": [],
+  "mcpTools": [],
+  "plugin": null,
+  "envKeys": [
+    "DSH_HOME",
+    "DSH_TELEMETRY_MODE",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "NO_COLOR",
+    "PATH",
+    "PSB_MOCK_KEY",
+    "TERM",
+    "TMPDIR"
+  ],
   "exit": {
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1139
+    "durationMs": 1266
   },
-  "sessionLogPath": "/tmp/psb-real-0uAAho/dshhome/sessions/--tmp-psb-real-0uAAho-work--/session-7d98b88f-2dc3-4a92-aaff-6d0cc7945840/session.v4.jsonl.zstd",
-  "sessionId": "session-7d98b88f-2dc3-4a92-aaff-6d0cc7945840",
+  "sessionLogPath": "/tmp/psb-real-G0Dfng/dshhome/sessions/--tmp-psb-real-G0Dfng-work--/session-9f194dc2-d159-4f6d-9b55-874f919c712e/session.v4.jsonl.zstd",
+  "sessionId": "session-9f194dc2-d159-4f6d-9b55-874f919c712e",
   "hasAuditTamper": false
 }

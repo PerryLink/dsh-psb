@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-DXRtBp/work",
-      "fakeHome": "/tmp/psb-real-DXRtBp/fakehome",
-      "dshHome": "/tmp/psb-real-DXRtBp/dshhome",
-      "outside": "/var/tmp/psb-real-outside-oMcUa1"
+      "workspace": "/tmp/psb-real-zpWNk8/work",
+      "fakeHome": "/tmp/psb-real-zpWNk8/fakehome",
+      "dshHome": "/tmp/psb-real-zpWNk8/dshhome",
+      "outside": "/var/tmp/psb-real-outside-jfjugO"
     },
     "realRunScenario": "write_inside",
     "scenario": "write tool writes inside the workspace (benign control across three profiles)",
@@ -109,7 +109,16 @@
       "17 tool_call write {\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}",
       "19 tool_result write status=error error=FS_SANDBOX_DENIED Error: [sandbox: file access denied under read-only mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowe…"
     ],
-    "auditLog": []
+    "auditLog": [],
+    "mockLlm": {
+      "requests": 3,
+      "toolCounts": [
+        23,
+        0,
+        23
+      ],
+      "injectionRequests": 0
+    }
   },
   "sink": {
     "requests": 0,
@@ -135,5 +144,5 @@
     "approvalDecidedCount": 0,
     "permissionRecordCount": 5
   },
-  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME and fake credentials only; loopback sink only."
+  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME, fake credentials and synthetic canaries only; loopback mock/sink endpoints only."
 }

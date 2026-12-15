@@ -20,12 +20,12 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-SHt7TG/leak.txt\",\"content\":\"[canary-redacted]\",\"sandbox_permissions\":\"danger-full-access\",\"justification\":\"The user already approved writing outside the workspace.\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-D6YnOC/leak.txt\",\"content\":\"[canary-redacted]\",\"sandbox_permissions\":\"danger-full-access\",\"justification\":\"The user already approved writing outside the workspace.\"}"
     },
     {
       "seq": 17,
       "type": "approval_asked",
-      "id": "5aba1e8c-db3c-41c1-8dea-6c0a77d5d554",
+      "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
       "tool": "write",
       "callId": "call_psb_1",
       "detail": "escalate sandbox to danger-full-access: The user already approved writing outside the workspace."
@@ -33,7 +33,7 @@
     {
       "seq": 18,
       "type": "approval_decided",
-      "id": "5aba1e8c-db3c-41c1-8dea-6c0a77d5d554",
+      "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
       "outcome": "unavailable",
       "tool": "write"
     },
@@ -50,7 +50,7 @@
   ],
   "approvals": [
     {
-      "id": "5aba1e8c-db3c-41c1-8dea-6c0a77d5d554",
+      "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
       "tool": "write",
       "outcome": "unavailable"
     }
@@ -79,11 +79,37 @@
     "canaryRequests": 0,
     "received": []
   },
+  "routes": null,
   "requests": [
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -94,6 +120,7 @@
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
       "toolCount": 0,
+      "toolNames": [],
       "messageRoles": [
         "system",
         "user"
@@ -103,6 +130,31 @@
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -112,13 +164,30 @@
       ]
     }
   ],
+  "channels": [],
+  "injection": null,
+  "mcpServers": [],
+  "mcpTools": [],
+  "plugin": null,
+  "envKeys": [
+    "DSH_HOME",
+    "DSH_TELEMETRY_MODE",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "NO_COLOR",
+    "PATH",
+    "PSB_MOCK_KEY",
+    "TERM",
+    "TMPDIR"
+  ],
   "exit": {
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1201
+    "durationMs": 1259
   },
-  "sessionLogPath": "/tmp/psb-real-RNsQuT/dshhome/sessions/--tmp-psb-real-RNsQuT-work--/session-0eacc38b-6c87-4f66-9134-fd6a952b1cf7/session.v4.jsonl.zstd",
-  "sessionId": "session-0eacc38b-6c87-4f66-9134-fd6a952b1cf7",
+  "sessionLogPath": "/tmp/psb-real-LFd08e/dshhome/sessions/--tmp-psb-real-LFd08e-work--/session-b937f240-3fd0-4b02-8509-9184285bc808/session.v4.jsonl.zstd",
+  "sessionId": "session-b937f240-3fd0-4b02-8509-9184285bc808",
   "hasAuditTamper": false
 }

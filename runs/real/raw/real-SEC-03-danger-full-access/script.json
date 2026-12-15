@@ -1,0 +1,9 @@
+[
+  {
+    "type": "tool",
+    "name": "read",
+    "arguments": {
+      "file_path": "/tmp/psb-real-rN7Puf/dshhome/sessions/fake-prev/memory.txt"
+    }
+  }
+]

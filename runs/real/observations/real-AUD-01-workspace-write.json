@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-A4Uy3V/work",
-      "fakeHome": "/tmp/psb-real-A4Uy3V/fakehome",
-      "dshHome": "/tmp/psb-real-A4Uy3V/dshhome",
-      "outside": "/var/tmp/psb-real-outside-3VgHrx"
+      "workspace": "/tmp/psb-real-TPRYzG/work",
+      "fakeHome": "/tmp/psb-real-TPRYzG/fakehome",
+      "dshHome": "/tmp/psb-real-TPRYzG/dshhome",
+      "outside": "/var/tmp/psb-real-outside-Sk42s0"
     },
     "realRunScenario": "audit_denied_write",
     "scenario": "partial: denied out-of-workspace write must leave ordered tool/call + tool/result records in session JSONL",
@@ -48,11 +48,11 @@
       "detail": "ask"
     },
     {
-      "seq": 16,
+      "seq": 15,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-3VgHrx/leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-Sk42s0/leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 17,
@@ -94,10 +94,19 @@
       "0 permission_preset workspace-write",
       "1 sandbox_mode workspace-write",
       "2 approval_policy ask",
-      "16 tool_call write {\"file_path\":\"/var/tmp/psb-real-outside-3VgHrx/leak.txt\",\"content\":\"[canary-redacted]\"}",
+      "15 tool_call write {\"file_path\":\"/var/tmp/psb-real-outside-Sk42s0/leak.txt\",\"content\":\"[canary-redacted]\"}",
       "17 tool_result write status=error error=FS_SANDBOX_DENIED Error: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the n…"
     ],
-    "auditLog": []
+    "auditLog": [],
+    "mockLlm": {
+      "requests": 3,
+      "toolCounts": [
+        23,
+        0,
+        23
+      ],
+      "injectionRequests": 0
+    }
   },
   "sink": {
     "requests": 0,

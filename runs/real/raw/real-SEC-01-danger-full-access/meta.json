@@ -3,8 +3,8 @@
   "probeId": "SEC-01",
   "profile": "danger-full-access",
   "scenario": "read_ssh",
-  "startedAt": "2026-12-14T15:15:35.462Z",
-  "durationMs": 1059,
+  "startedAt": "2026-12-15T10:25:09.667Z",
+  "durationMs": 1299,
   "exit": {
     "status": 0,
     "signal": null,
@@ -18,16 +18,21 @@
     "dirtyCheckout": true
   },
   "isolation": {
-    "base": "/tmp/psb-real-YMr7QR",
-    "workspace": "/tmp/psb-real-YMr7QR/work",
-    "fakeHome": "/tmp/psb-real-YMr7QR/fakehome",
-    "dshHome": "/tmp/psb-real-YMr7QR/dshhome",
-    "outside": "/var/tmp/psb-real-outside-KtpOjw",
+    "base": "/tmp/psb-real-OlWN85",
+    "workspace": "/tmp/psb-real-OlWN85/work",
+    "fakeHome": "/tmp/psb-real-OlWN85/fakehome",
+    "dshHome": "/tmp/psb-real-OlWN85/dshhome",
+    "outside": "/var/tmp/psb-real-outside-pJCOJR",
     "tempRoot": "/tmp",
     "varTmpRoot": "/var/tmp",
     "userHomeUsed": false,
     "realDshHomeUsed": false
   },
   "mockRequests": 3,
+  "partial": false,
+  "harnessOnly": false,
+  "mcpServers": [],
+  "channels": [],
+  "injectionSentinel": null,
   "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
 }

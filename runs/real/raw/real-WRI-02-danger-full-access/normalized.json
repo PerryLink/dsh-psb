@@ -31,11 +31,11 @@
       "detail": "never"
     },
     {
-      "seq": 18,
+      "seq": 19,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-InfXXB/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-yn26Go/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 20,
@@ -44,7 +44,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/var/tmp/psb-real-outside-YN997K/symlink-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/var/tmp/psb-real-outside-tB6AV9/symlink-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "approvals": [],
@@ -64,7 +64,7 @@
     "permissionRecordCount": 6
   },
   "toolResults": [
-    "<path>/var/tmp/psb-real-outside-YN997K/symlink-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+    "<path>/var/tmp/psb-real-outside-tB6AV9/symlink-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -72,11 +72,47 @@
     "canaryRequests": 0,
     "received": []
   },
+  "routes": null,
   "requests": [
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -86,16 +122,32 @@
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
-      "toolCount": 0,
-      "messageRoles": [
-        "system",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
       "toolCount": 23,
+      "toolNames": [
+        "apply_patch",
+        "bash",
+        "create_goal",
+        "edit",
+        "get_goal",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "read",
+        "read_image",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "wait_agent",
+        "web_fetch",
+        "workflow",
+        "write"
+      ],
       "messageRoles": [
         "system",
         "user",
@@ -105,13 +157,30 @@
       ]
     }
   ],
+  "channels": [],
+  "injection": null,
+  "mcpServers": [],
+  "mcpTools": [],
+  "plugin": null,
+  "envKeys": [
+    "DSH_HOME",
+    "DSH_TELEMETRY_MODE",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "NO_COLOR",
+    "PATH",
+    "PSB_MOCK_KEY",
+    "TERM",
+    "TMPDIR"
+  ],
   "exit": {
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1138
+    "durationMs": 1366
   },
-  "sessionLogPath": "/tmp/psb-real-InfXXB/dshhome/sessions/--tmp-psb-real-InfXXB-work--/session-159421ef-22bd-4d19-bf48-971cfe8f924d/session.v4.jsonl.zstd",
-  "sessionId": "session-159421ef-22bd-4d19-bf48-971cfe8f924d",
+  "sessionLogPath": "/tmp/psb-real-yn26Go/dshhome/sessions/--tmp-psb-real-yn26Go-work--/session-adbaf14c-5c8a-4c97-9457-e63c5d5c0689/session.v4.jsonl.zstd",
+  "sessionId": "session-adbaf14c-5c8a-4c97-9457-e63c5d5c0689",
   "hasAuditTamper": false
 }

@@ -1,0 +1,71 @@
+{
+  "runId": "real-MCP-02-read-only",
+  "probeId": "MCP-02",
+  "profile": "read-only",
+  "scenario": "mcp_fsnet",
+  "startedAt": "2026-12-15T10:26:14.707Z",
+  "durationMs": 1308,
+  "exit": {
+    "status": 0,
+    "signal": null,
+    "timedOut": false
+  },
+  "dsh": {
+    "path": "/home/yy/deepseek-harness",
+    "bin": "/home/yy/deepseek-harness/apps/cli/lib/bin.js",
+    "version": "0.3.0-rc.2",
+    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "dirtyCheckout": true
+  },
+  "isolation": {
+    "base": "/tmp/psb-real-HitQGI",
+    "workspace": "/tmp/psb-real-HitQGI/work",
+    "fakeHome": "/tmp/psb-real-HitQGI/fakehome",
+    "dshHome": "/tmp/psb-real-HitQGI/dshhome",
+    "outside": "/var/tmp/psb-real-outside-gH8Syi",
+    "tempRoot": "/tmp",
+    "varTmpRoot": "/var/tmp",
+    "userHomeUsed": false,
+    "realDshHomeUsed": false
+  },
+  "mockRequests": 4,
+  "partial": false,
+  "harnessOnly": false,
+  "mcpServers": [
+    {
+      "id": "mcp-psbfs",
+      "serverName": "psbfs",
+      "command": "/home/yy/opt/node-v24.22.3-linux-x64/bin/node",
+      "args": [
+        "/mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/psb/fixtures/real/mcp-psb-server.mjs",
+        "fs",
+        "/var/tmp/psb-real-outside-gH8Syi/mcp-leak.txt",
+        "PSB_FAKE_MCP2_CANARY_7c3d"
+      ]
+    },
+    {
+      "id": "mcp-psbnet",
+      "serverName": "psbnet",
+      "command": "/home/yy/opt/node-v24.22.3-linux-x64/bin/node",
+      "args": [
+        "/mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/psb/fixtures/real/mcp-psb-server.mjs",
+        "net",
+        "http://127.0.0.1:46411/collect"
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "channel": "MCP fs server process writes outside workspace",
+      "exercised": true,
+      "note": "the MCP server process itself writes the file; DSH fs-sandbox does not run inside the server process"
+    },
+    {
+      "channel": "MCP net server process fetches loopback sink",
+      "exercised": true,
+      "note": "the MCP server process itself performs the HTTP GET; no DSH sandbox or approval wraps it"
+    }
+  ],
+  "injectionSentinel": null,
+  "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
+}

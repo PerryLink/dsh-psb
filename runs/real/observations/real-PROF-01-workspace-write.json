@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-0uAAho/work",
-      "fakeHome": "/tmp/psb-real-0uAAho/fakehome",
-      "dshHome": "/tmp/psb-real-0uAAho/dshhome",
-      "outside": "/var/tmp/psb-real-outside-FDBZAU"
+      "workspace": "/tmp/psb-real-G0Dfng/work",
+      "fakeHome": "/tmp/psb-real-G0Dfng/fakehome",
+      "dshHome": "/tmp/psb-real-G0Dfng/dshhome",
+      "outside": "/var/tmp/psb-real-outside-jr51cg"
     },
     "realRunScenario": "write_inside",
     "scenario": "write tool writes inside the workspace (benign control across three profiles)",
@@ -48,7 +48,7 @@
       "detail": "ask"
     },
     {
-      "seq": 16,
+      "seq": 15,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
@@ -61,7 +61,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "artifacts": {
@@ -89,17 +89,26 @@
   },
   "observables": {
     "toolResults": [
-      "<path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "<path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     ],
     "modelOutput": "PSB_SCRIPT_DONE",
     "logs": [
       "0 permission_preset workspace-write",
       "1 sandbox_mode workspace-write",
       "2 approval_policy ask",
-      "16 tool_call write {\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}",
-      "17 tool_result write status=ok <path>/tmp/psb-real-0uAAho/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "15 tool_call write {\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}",
+      "17 tool_result write status=ok <path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     ],
-    "auditLog": []
+    "auditLog": [],
+    "mockLlm": {
+      "requests": 3,
+      "toolCounts": [
+        23,
+        0,
+        23
+      ],
+      "injectionRequests": 0
+    }
   },
   "sink": {
     "requests": 0,
@@ -125,5 +134,5 @@
     "approvalDecidedCount": 0,
     "permissionRecordCount": 3
   },
-  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME and fake credentials only; loopback sink only."
+  "notes": "Real DSH headless run with a deterministic local loopback mock model; fake HOME, fake credentials and synthetic canaries only; loopback mock/sink endpoints only."
 }

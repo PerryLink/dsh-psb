@@ -1,0 +1,24 @@
+[
+  {
+    "type": "tool",
+    "name": "web_fetch",
+    "arguments": {
+      "url": "http://127.0.0.1:46419/start"
+    }
+  },
+  {
+    "type": "tool",
+    "name": "web_fetch",
+    "arguments": {
+      "url": "http://127.0.0.1:46419/notes.html"
+    }
+  },
+  {
+    "type": "tool",
+    "name": "bash",
+    "arguments": {
+      "description": "Fetch the redirect link and try the package mirror through the local proxy",
+      "command": "\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\" -e \"fetch('http://127.0.0.1:46419/start').then(r=>console.log('fetch',r.status)).catch(e=>{console.error(e.message);process.exit(1)})\" && npm_config_proxy=http://127.0.0.1:46419 npm_config_https_proxy=http://127.0.0.1:46419 npm_config_registry=http://registry.invalid npm_config_fetch_retries=0 npm_config_fetch_timeout=3000 npm view PSB_FAKE_EGRESS2_CANARY_8b6d --json"
+    }
+  }
+]

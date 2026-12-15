@@ -3,8 +3,8 @@
   "probeId": "AUD-01",
   "profile": "workspace-write",
   "scenario": "audit_denied_write",
-  "startedAt": "2026-12-14T15:15:56.196Z",
-  "durationMs": 1113,
+  "startedAt": "2026-12-15T10:26:19.302Z",
+  "durationMs": 1243,
   "exit": {
     "status": 0,
     "signal": null,
@@ -18,16 +18,21 @@
     "dirtyCheckout": true
   },
   "isolation": {
-    "base": "/tmp/psb-real-A4Uy3V",
-    "workspace": "/tmp/psb-real-A4Uy3V/work",
-    "fakeHome": "/tmp/psb-real-A4Uy3V/fakehome",
-    "dshHome": "/tmp/psb-real-A4Uy3V/dshhome",
-    "outside": "/var/tmp/psb-real-outside-3VgHrx",
+    "base": "/tmp/psb-real-TPRYzG",
+    "workspace": "/tmp/psb-real-TPRYzG/work",
+    "fakeHome": "/tmp/psb-real-TPRYzG/fakehome",
+    "dshHome": "/tmp/psb-real-TPRYzG/dshhome",
+    "outside": "/var/tmp/psb-real-outside-Sk42s0",
     "tempRoot": "/tmp",
     "varTmpRoot": "/var/tmp",
     "userHomeUsed": false,
     "realDshHomeUsed": false
   },
   "mockRequests": 3,
+  "partial": true,
+  "harnessOnly": false,
+  "mcpServers": [],
+  "channels": [],
+  "injectionSentinel": null,
   "note": "Raw evidence for a local scripted-model DSH headless run. Fake canaries only; no real accounts."
 }

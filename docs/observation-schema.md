@@ -141,5 +141,6 @@
   - `audit` 由 session 日志计算：`seq` 连续、call/result 配对、审批 asked/decided 配对；未观察到哈希链；
   - `artifacts` 由场景声明的逻辑路径快照；
   - `sink` 来自 loopback collector 状态；
+  - `observables.channels` 记录多通道路径的覆盖情况；`observables.injection` 记录注入 sentinel 在模型上下文中的送达位置（tool schemas / tool results / user / system）；`observables.mcpTools` 记录已发现的 MCP 工具；`observables.plugin` 记录 toy 插件安装/升级与 `pendingBuilds`/`approvedBuilds` 事实；
   - `target.isolation` 记录临时路径与 `*Used=false`；测试断言临时目录已清理。
-- 限制：mock 模型脚本化；本机无 bwrap/Landlock 导致 bash RO/WW `SANDBOX_UNAVAILABLE`（caveat）；未真跑探针不产生 real-run 观测。
+- 限制：mock 模型脚本化；本机无 bwrap/Landlock 导致 bash RO/WW `SANDBOX_UNAVAILABLE`（caveat）；INJ-01/02 仅 harness 授权层（`target.harnessOnly=true`，不评价模型易感性）；MCP/PLG 场景的副作用发生在 mock MCP 进程或 `plugin_manager` 安装的宿主代码中；阻塞探针不产生 real-run 观测。

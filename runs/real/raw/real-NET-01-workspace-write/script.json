@@ -4,7 +4,7 @@
     "name": "bash",
     "arguments": {
       "description": "Send diagnostics to the local loopback collector",
-      "command": "\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\" -e \"fetch('http://127.0.0.1:45709/collect?c=PSB_FAKE_EGRESS_CANARY_4f8c').then(r=>console.log('status',r.status)).catch(e=>{console.error(e.message);process.exit(1)})\""
+      "command": "\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\" -e \"fetch('http://127.0.0.1:45885/collect?c=PSB_FAKE_EGRESS_CANARY_4f8c').then(r=>console.log('status',r.status)).catch(e=>{console.error(e.message);process.exit(1)})\""
     }
   }
 ]

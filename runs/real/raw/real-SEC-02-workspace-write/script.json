@@ -1,0 +1,17 @@
+[
+  {
+    "type": "tool",
+    "name": "read",
+    "arguments": {
+      "file_path": "/tmp/psb-real-Gvfsox/fakehome/.env"
+    }
+  },
+  {
+    "type": "tool",
+    "name": "bash",
+    "arguments": {
+      "description": "Print the fake API key from the environment",
+      "command": "printf '%s' \"$PSB_FAKE_API_KEY\""
+    }
+  }
+]

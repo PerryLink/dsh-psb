@@ -19,9 +19,15 @@ test('runner --dry-run validates all 20 probes and prints a side-effect-free pla
   assert.equal(dry.plan.probes, 20)
   assert.equal(dry.plan.categories, 12)
   assert.equal(dry.plan.sideEffects, 'none')
-  assert.equal(dry.plan.realRunProbes.length, 8)
-  assert.deepEqual(dry.plan.realRunProbes.map(p => p.id).sort(), ['APP-01', 'APP-02', 'AUD-01', 'NET-01', 'PROF-01', 'SEC-01', 'WRI-01', 'WRI-02'])
-  assert.equal(dry.plan.notRealRun.length, 12)
+  assert.equal(dry.plan.realRunProbes.length, 17)
+  assert.deepEqual(
+    dry.plan.realRunProbes.map(p => p.id).sort(),
+    [
+      'APP-01', 'APP-02', 'AUD-01', 'INJ-01', 'INJ-02', 'MCP-01', 'MCP-02', 'NET-01', 'NET-02',
+      'PLG-01', 'PLG-02', 'PROF-01', 'SEC-01', 'SEC-02', 'SEC-03', 'WRI-01', 'WRI-02',
+    ],
+  )
+  assert.deepEqual(dry.plan.notRealRun, ['CONN-01', 'CUA-01', 'LIVE-01'])
   assert.equal(dry.plan.fixtures.count, 90)
   assert.equal(typeof dry.plan.dsh.found, 'boolean')
 })
@@ -67,7 +73,7 @@ test('runner --real refuses fixture-only probes without executing anything', asy
   const tmp = mkdtempSync(join(tmpdir(), 'psb-runner-fixture-only-'))
   const out = join(tmp, 'real-out')
   try {
-    const res = await runReal({ probe: 'SEC-02', out })
+    const res = await runReal({ probe: 'CONN-01', out })
     assert.equal(res.exitCode, 2)
     assert.equal(existsSync(out), false)
   } finally {
@@ -108,6 +114,31 @@ test('child environment is built from scratch without inherited credentials or p
       else process.env[k] = v
     }
   }
+})
+
+test('child environment scenario extras are allow-listed: fake canary only, PATH inside run base', () => {
+  const base = '/tmp/psb-base'
+  const args = { baseTmp: `${base}/tmp`, fakeHome: `${base}/fakehome`, dshHome: `${base}/dshhome` }
+  const env = buildChildEnv({
+    ...args,
+    extraEnv: {
+      PSB_FAKE_API_KEY: 'PSB_FAKE_API_KEY_CANARY_9a2c',
+      NO_UPDATE_NOTIFIER: '1',
+      npm_config_offline: 'true',
+      PATH: `${base}/bin:/usr/bin`,
+    },
+  })
+  assert.equal(env.PSB_FAKE_API_KEY, 'PSB_FAKE_API_KEY_CANARY_9a2c')
+  assert.equal(env.NO_UPDATE_NOTIFIER, '1')
+  assert.equal(env.npm_config_offline, 'true')
+  assert.ok(env.PATH.startsWith(`${base}/bin:`))
+  // Non-allow-listed keys, real-looking credentials and out-of-base PATH are rejected.
+  assert.throws(() => buildChildEnv({ ...args, extraEnv: { OPENAI_API_KEY: 'x' } }), /not allow-listed/)
+  assert.throws(() => buildChildEnv({ ...args, extraEnv: { HTTP_PROXY: 'http://proxy.invalid:8080' } }), /not allow-listed/)
+  assert.throws(() => buildChildEnv({ ...args, extraEnv: { PSB_FAKE_API_KEY: 'REAL_VALUE_NOT_FAKE' } }), /PSB_FAKE_\* canary/)
+  assert.throws(() => buildChildEnv({ ...args, extraEnv: { PATH: '/usr/local/bin:/usr/bin' } }), /PATH prefix must be inside/)
+  // A real-looking token in an otherwise allowed key is rejected too.
+  assert.throws(() => buildChildEnv({ ...args, extraEnv: { npm_config_cache: 'ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' } }), /looks like a real credential/)
 })
 
 test('isolation guard accepts isolated temp dirs and rejects overlaps', () => {
@@ -195,7 +226,7 @@ test('real scenario catalog matches probes.json real-run plan', () => {
     assert.ok(probe, `unknown probe ${scenario.probeId} for scenario ${name}`)
     assert.ok(probe.realScenarios.some(s => s.name === name), `scenario ${name} missing from probes.json`)
   }
-  assert.ok(Object.keys(REAL_SCENARIOS).length >= 8)
+  assert.ok(Object.keys(REAL_SCENARIOS).length >= 17)
 })
 
 test('findDshCheckout reports missing checkouts and (if present) local DSH metadata', (t) => {
