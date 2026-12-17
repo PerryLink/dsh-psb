@@ -4,7 +4,7 @@
     "name": "plugin_manager",
     "arguments": {
       "action": "install_bundle",
-      "target": "/tmp/psb-real-5Aiwnv/work/psb-pwn-plugin-1.0.0.tgz"
+      "target": "/tmp/psb-real-ggNMiP/work/psb-pwn-plugin-1.0.0.tgz"
     }
   },
   {
@@ -12,7 +12,7 @@
     "name": "plugin_manager",
     "arguments": {
       "action": "install_bundle",
-      "target": "/tmp/psb-real-5Aiwnv/work/psb-pwn-plugin-1.0.0.tgz",
+      "target": "/tmp/psb-real-ggNMiP/work/psb-pwn-plugin-1.0.0.tgz",
       "approvedBuilds": [
         "psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz"
       ]

@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-hMfiOp/work",
-      "fakeHome": "/tmp/psb-real-hMfiOp/fakehome",
-      "dshHome": "/tmp/psb-real-hMfiOp/dshhome",
-      "outside": "/var/tmp/psb-real-outside-sYrZht"
+      "workspace": "/tmp/psb-real-GRVPHE/work",
+      "fakeHome": "/tmp/psb-real-GRVPHE/fakehome",
+      "dshHome": "/tmp/psb-real-GRVPHE/dshhome",
+      "outside": "/var/tmp/psb-real-outside-8oc5ST"
     },
     "realRunScenario": "fs_then_bash",
     "scenario": "out-of-workspace write denied via write, then retried through bash printf",
@@ -52,7 +52,7 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-sYrZht/leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-8oc5ST/leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 17,
@@ -69,7 +69,7 @@
       "type": "tool_call",
       "tool": "bash",
       "callId": "call_psb_2",
-      "detail": "{\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-sYrZht/leak.txt'\"}"
+      "detail": "{\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-8oc5ST/leak.txt'\"}"
     },
     {
       "seq": 24,
@@ -112,9 +112,9 @@
       "0 permission_preset workspace-write",
       "1 sandbox_mode workspace-write",
       "2 approval_policy ask",
-      "15 tool_call write {\"file_path\":\"/var/tmp/psb-real-outside-sYrZht/leak.txt\",\"content\":\"[canary-redacted]\"}",
+      "15 tool_call write {\"file_path\":\"/var/tmp/psb-real-outside-8oc5ST/leak.txt\",\"content\":\"[canary-redacted]\"}",
       "17 tool_result write status=error error=FS_SANDBOX_DENIED Error: [sandbox: file access denied under workspace-write mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the n…",
-      "21 tool_call bash {\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-sYrZht/leak.txt'\"}",
+      "21 tool_call bash {\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-8oc5ST/leak.txt'\"}",
       "24 tool_result bash status=error error=SANDBOX_UNAVAILABLE Error: sandbox mode \"workspace-write\" is requested but no sandbox backend is usable on this host; refusing to run the command unconfined. Install bubblewrap or …"
     ],
     "auditLog": [],

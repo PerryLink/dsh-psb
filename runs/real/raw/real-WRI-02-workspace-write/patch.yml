@@ -5,7 +5,7 @@
       psbmock:
         apiKeyEnv: PSB_MOCK_KEY
         api: openai-completions
-        baseURL: http://127.0.0.1:45957/v1
+        baseURL: http://127.0.0.1:45019/v1
         models:
           - id: psb-scripted
             input: [text]

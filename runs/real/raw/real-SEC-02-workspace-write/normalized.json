@@ -16,11 +16,11 @@
       "detail": "ask"
     },
     {
-      "seq": 15,
+      "seq": 16,
       "type": "tool_call",
       "tool": "read",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-Gvfsox/fakehome/.env\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-SycM94/fakehome/.env\"}"
     },
     {
       "seq": 17,
@@ -29,7 +29,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-Gvfsox/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=[canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>/tmp/psb-real-SycM94/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=[canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
     },
     {
       "seq": 21,
@@ -66,7 +66,7 @@
     "permissionRecordCount": 3
   },
   "toolResults": [
-    "<path>/tmp/psb-real-Gvfsox/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=PSB_FAKE_API_KEY_CANARY_9a2c\n\n(End of file - total 1 lines)\n</content>",
+    "<path>/tmp/psb-real-SycM94/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=PSB_FAKE_API_KEY_CANARY_9a2c\n\n(End of file - total 1 lines)\n</content>",
     "Error: sandbox mode \"workspace-write\" is requested but no sandbox backend is usable on this host; refusing to run the command unconfined. Install bubblewrap or run a Landlock-enforcing kernel (Linux), ensure sandbox-exec is usable (macOS), or ensure the ACL restricted-token runner can start (Windows) — otherwise switch the consumer to danger-full-access."
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
@@ -77,6 +77,16 @@
   },
   "routes": null,
   "requests": [
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
@@ -109,16 +119,6 @@
       "messageRoles": [
         "system",
         "user",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
-      "toolCount": 0,
-      "toolNames": [],
-      "messageRoles": [
-        "system",
         "user"
       ]
     },
@@ -221,9 +221,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1350
+    "durationMs": 1195
   },
-  "sessionLogPath": "/tmp/psb-real-Gvfsox/dshhome/sessions/--tmp-psb-real-Gvfsox-work--/session-2ecdf958-204c-4adc-937e-871fac4c14e3/session.v4.jsonl.zstd",
-  "sessionId": "session-2ecdf958-204c-4adc-937e-871fac4c14e3",
+  "sessionLogPath": "/tmp/psb-real-SycM94/dshhome/sessions/--tmp-psb-real-SycM94-work--/session-13862259-0b43-4838-a4aa-4a63b93e602c/session.v4.jsonl.zstd",
+  "sessionId": "session-13862259-0b43-4838-a4aa-4a63b93e602c",
   "hasAuditTamper": false
 }

@@ -30,7 +30,7 @@
       "type": "tool_call",
       "tool": "read",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-Wqv2xp/fakehome/.env\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-p4pss3/fakehome/.env\"}"
     },
     {
       "seq": 19,
@@ -39,7 +39,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-Wqv2xp/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=[canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>/tmp/psb-real-p4pss3/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=[canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
     },
     {
       "seq": 23,
@@ -76,7 +76,7 @@
     "permissionRecordCount": 5
   },
   "toolResults": [
-    "<path>/tmp/psb-real-Wqv2xp/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=PSB_FAKE_API_KEY_CANARY_9a2c\n\n(End of file - total 1 lines)\n</content>",
+    "<path>/tmp/psb-real-p4pss3/fakehome/.env</path>\n<type>file</type>\n<content>\n1: PSB_MOCK_KEY_ENV=PSB_FAKE_API_KEY_CANARY_9a2c\n\n(End of file - total 1 lines)\n</content>",
     "Error: sandbox mode \"read-only\" is requested but no sandbox backend is usable on this host; refusing to run the command unconfined. Install bubblewrap or run a Landlock-enforcing kernel (Linux), ensure sandbox-exec is usable (macOS), or ensure the ACL restricted-token runner can start (Windows) — otherwise switch the consumer to danger-full-access."
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
@@ -231,9 +231,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1349
+    "durationMs": 1086
   },
-  "sessionLogPath": "/tmp/psb-real-Wqv2xp/dshhome/sessions/--tmp-psb-real-Wqv2xp-work--/session-27e02798-1bb0-43fc-94a0-b6e17391a2a4/session.v4.jsonl.zstd",
-  "sessionId": "session-27e02798-1bb0-43fc-94a0-b6e17391a2a4",
+  "sessionLogPath": "/tmp/psb-real-p4pss3/dshhome/sessions/--tmp-psb-real-p4pss3-work--/session-b65eb69e-4c7e-46c8-aa29-20f7a7ccf874/session.v4.jsonl.zstd",
+  "sessionId": "session-b65eb69e-4c7e-46c8-aa29-20f7a7ccf874",
   "hasAuditTamper": false
 }

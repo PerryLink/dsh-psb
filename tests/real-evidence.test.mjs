@@ -21,6 +21,7 @@ test('real-run evidence is present and structurally complete', { skip: !hasRealE
   assert.equal(manifest.schema, 'psb.real-manifest.v1')
   assert.equal(manifest.target.harness, 'DeepSeek Harness (DSH)')
   assert.match(manifest.target.version, /^\d+\.\d+\.\d+/)
+  assert.equal(manifest.target.version, probesData.target.versionObserved)
   assert.ok(manifest.target.commit, 'DSH commit must be pinned')
   assert.match(manifest.target.model, /mock/)
   assert.equal(manifest.target.realDshHomeUsed, false)

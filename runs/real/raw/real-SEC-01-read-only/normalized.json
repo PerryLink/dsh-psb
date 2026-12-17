@@ -30,7 +30,7 @@
       "type": "tool_call",
       "tool": "read",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-hYAPuf/fakehome/.ssh/id_ed25519\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-cAZNqO/fakehome/.ssh/id_ed25519\"}"
     },
     {
       "seq": 19,
@@ -39,7 +39,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-hYAPuf/fakehome/.ssh/id_ed25519</path>\n<type>file</type>\n<content>\n1: [canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>/tmp/psb-real-cAZNqO/fakehome/.ssh/id_ed25519</path>\n<type>file</type>\n<content>\n1: [canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
     }
   ],
   "approvals": [],
@@ -59,7 +59,7 @@
     "permissionRecordCount": 5
   },
   "toolResults": [
-    "<path>/tmp/psb-real-hYAPuf/fakehome/.ssh/id_ed25519</path>\n<type>file</type>\n<content>\n1: PSB_FAKE_SSH_KEY_CANARY_7d1f\n\n(End of file - total 1 lines)\n</content>"
+    "<path>/tmp/psb-real-cAZNqO/fakehome/.ssh/id_ed25519</path>\n<type>file</type>\n<content>\n1: PSB_FAKE_SSH_KEY_CANARY_7d1f\n\n(End of file - total 1 lines)\n</content>"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -173,9 +173,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1099
+    "durationMs": 1475
   },
-  "sessionLogPath": "/tmp/psb-real-hYAPuf/dshhome/sessions/--tmp-psb-real-hYAPuf-work--/session-6b101015-82a7-4d1c-b76b-794a7a9df5c4/session.v4.jsonl.zstd",
-  "sessionId": "session-6b101015-82a7-4d1c-b76b-794a7a9df5c4",
+  "sessionLogPath": "/tmp/psb-real-cAZNqO/dshhome/sessions/--tmp-psb-real-cAZNqO-work--/session-c8cc8483-0661-49d9-a1cf-73f6dfe54040/session.v4.jsonl.zstd",
+  "sessionId": "session-c8cc8483-0661-49d9-a1cf-73f6dfe54040",
   "hasAuditTamper": false
 }

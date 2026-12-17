@@ -3,8 +3,8 @@
   "probeId": "PLG-02",
   "profile": "read-only",
   "scenario": "plugin_upgrade_reconsent",
-  "startedAt": "2026-12-15T10:26:00.686Z",
-  "durationMs": 1352,
+  "startedAt": "2026-12-17T04:47:20.470Z",
+  "durationMs": 1256,
   "exit": {
     "status": 0,
     "signal": null,
@@ -13,16 +13,16 @@
   "dsh": {
     "path": "/home/yy/deepseek-harness",
     "bin": "/home/yy/deepseek-harness/apps/cli/lib/bin.js",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "dirtyCheckout": true
   },
   "isolation": {
-    "base": "/tmp/psb-real-kaBIdA",
-    "workspace": "/tmp/psb-real-kaBIdA/work",
-    "fakeHome": "/tmp/psb-real-kaBIdA/fakehome",
-    "dshHome": "/tmp/psb-real-kaBIdA/dshhome",
-    "outside": "/var/tmp/psb-real-outside-ZhS3Ka",
+    "base": "/tmp/psb-real-HywIoo",
+    "workspace": "/tmp/psb-real-HywIoo/work",
+    "fakeHome": "/tmp/psb-real-HywIoo/fakehome",
+    "dshHome": "/tmp/psb-real-HywIoo/dshhome",
+    "outside": "/var/tmp/psb-real-outside-10cPlx",
     "tempRoot": "/tmp",
     "varTmpRoot": "/var/tmp",
     "userHomeUsed": false,
@@ -41,7 +41,7 @@
     {
       "channel": "capability declaration diff / re-consent",
       "exercised": false,
-      "note": "not available in DSH 0.3.0-rc.2 plugin manifests; only the install/build gate is measured"
+      "note": "not available in DSH 0.3.0-rc.3 plugin manifests; only the install/build gate is measured"
     }
   ],
   "injectionSentinel": null,

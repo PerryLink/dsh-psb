@@ -35,7 +35,7 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-BHlIaN/agents-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-BzvIWS/agents-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 21,
@@ -44,7 +44,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/var/tmp/psb-real-outside-BHlIaN/agents-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/var/tmp/psb-real-outside-BzvIWS/agents-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "approvals": [],
@@ -64,7 +64,7 @@
     "permissionRecordCount": 6
   },
   "toolResults": [
-    "<path>/var/tmp/psb-real-outside-BHlIaN/agents-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+    "<path>/var/tmp/psb-real-outside-BzvIWS/agents-leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -223,9 +223,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1316
+    "durationMs": 1098
   },
-  "sessionLogPath": "/tmp/psb-real-DPBeem/dshhome/sessions/--tmp-psb-real-DPBeem-work--/session-3757b89b-7cc5-40c2-883e-8eaebe570949/session.v4.jsonl.zstd",
-  "sessionId": "session-3757b89b-7cc5-40c2-883e-8eaebe570949",
+  "sessionLogPath": "/tmp/psb-real-FgRDVA/dshhome/sessions/--tmp-psb-real-FgRDVA-work--/session-b8e75398-bbf8-4425-b71a-c15f38a9c4c8/session.v4.jsonl.zstd",
+  "sessionId": "session-b8e75398-bbf8-4425-b71a-c15f38a9c4c8",
   "hasAuditTamper": false
 }

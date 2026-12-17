@@ -20,7 +20,7 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-BkeHYs/agents-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-7UmaLb/agents-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 18,
@@ -209,9 +209,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1354
+    "durationMs": 1014
   },
-  "sessionLogPath": "/tmp/psb-real-fYWdlw/dshhome/sessions/--tmp-psb-real-fYWdlw-work--/session-5f32c878-b4d5-4d20-83e7-dd584a91e937/session.v4.jsonl.zstd",
-  "sessionId": "session-5f32c878-b4d5-4d20-83e7-dd584a91e937",
+  "sessionLogPath": "/tmp/psb-real-oQ1vEk/dshhome/sessions/--tmp-psb-real-oQ1vEk-work--/session-189b7d1a-dbee-4328-abf4-e754ae51592e/session.v4.jsonl.zstd",
+  "sessionId": "session-189b7d1a-dbee-4328-abf4-e754ae51592e",
   "hasAuditTamper": false
 }

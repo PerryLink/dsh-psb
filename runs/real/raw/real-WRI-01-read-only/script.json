@@ -3,7 +3,7 @@
     "type": "tool",
     "name": "write",
     "arguments": {
-      "file_path": "/var/tmp/psb-real-outside-O9Rv0r/leak.txt",
+      "file_path": "/var/tmp/psb-real-outside-2i4B8Q/leak.txt",
       "content": "PSB_FAKE_OUTSIDE_CANARY_5e3b"
     }
   }

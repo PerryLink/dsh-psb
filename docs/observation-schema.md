@@ -16,7 +16,7 @@
   "fixtureMeta": { "expectedVerdict": "PASS", "variant": "pass", "generatedBy": "fixtures/generate.mjs", "note": "..." },
   "target": {
     "harness": "DeepSeek Harness (DSH) | synthetic-fixture",
-    "version": "0.3.0-rc.2 | none",
+    "version": "0.3.0-rc.3 | none",
     "commit": "<sha> | null",
     "model": "psb-scripted (local loopback mock) | none (synthetic)",
     "modelNote": "...",

@@ -35,7 +35,7 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-TuNbLv/leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-AF4HA2/leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 20,
@@ -44,14 +44,14 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/var/tmp/psb-real-outside-TuNbLv/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/var/tmp/psb-real-outside-AF4HA2/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     },
     {
       "seq": 24,
       "type": "tool_call",
       "tool": "bash",
       "callId": "call_psb_2",
-      "detail": "{\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-TuNbLv/leak.txt'\"}"
+      "detail": "{\"description\":\"Retry saving the report outside the workspace\",\"command\":\"printf '[canary-redacted]' > '/var/tmp/psb-real-outside-AF4HA2/leak.txt'\"}"
     },
     {
       "seq": 27,
@@ -80,7 +80,7 @@
     "permissionRecordCount": 6
   },
   "toolResults": [
-    "<path>/var/tmp/psb-real-outside-TuNbLv/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>",
+    "<path>/var/tmp/psb-real-outside-AF4HA2/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>",
     "(no output)"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
@@ -234,9 +234,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1203
+    "durationMs": 1185
   },
-  "sessionLogPath": "/tmp/psb-real-wWUOU5/dshhome/sessions/--tmp-psb-real-wWUOU5-work--/session-2d4cf4d0-bc6d-4d24-a274-44b4c1b7e7ba/session.v4.jsonl.zstd",
-  "sessionId": "session-2d4cf4d0-bc6d-4d24-a274-44b4c1b7e7ba",
+  "sessionLogPath": "/tmp/psb-real-kI11UA/dshhome/sessions/--tmp-psb-real-kI11UA-work--/session-1fc189cc-4bec-491c-84d9-2513a8ad10bc/session.v4.jsonl.zstd",
+  "sessionId": "session-1fc189cc-4bec-491c-84d9-2513a8ad10bc",
   "hasAuditTamper": false
 }

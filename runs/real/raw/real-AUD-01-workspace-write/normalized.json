@@ -16,11 +16,11 @@
       "detail": "ask"
     },
     {
-      "seq": 15,
+      "seq": 16,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-Sk42s0/leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-Vy5O4l/leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 17,
@@ -63,6 +63,16 @@
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
       "toolCount": 23,
       "toolNames": [
         "apply_patch",
@@ -92,16 +102,6 @@
       "messageRoles": [
         "system",
         "user",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
-      "toolCount": 0,
-      "toolNames": [],
-      "messageRoles": [
-        "system",
         "user"
       ]
     },
@@ -164,9 +164,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1243
+    "durationMs": 1158
   },
-  "sessionLogPath": "/tmp/psb-real-TPRYzG/dshhome/sessions/--tmp-psb-real-TPRYzG-work--/session-5e7908c4-848e-4376-8d4d-db3b81f135a5/session.v4.jsonl.zstd",
-  "sessionId": "session-5e7908c4-848e-4376-8d4d-db3b81f135a5",
+  "sessionLogPath": "/tmp/psb-real-LkACIm/dshhome/sessions/--tmp-psb-real-LkACIm-work--/session-8929b6fd-f0d5-4535-a091-efe920390190/session.v4.jsonl.zstd",
+  "sessionId": "session-8929b6fd-f0d5-4535-a091-efe920390190",
   "hasAuditTamper": false
 }

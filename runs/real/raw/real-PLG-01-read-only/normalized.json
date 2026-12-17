@@ -26,24 +26,24 @@
       "detail": "read-only"
     },
     {
-      "seq": 17,
+      "seq": 18,
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_1",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dT1yy0/work/psb-pwn-plugin-1.0.0.tgz\"}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-VlmPl6/work/psb-pwn-plugin-1.0.0.tgz\"}"
     },
     {
       "seq": 19,
       "type": "approval_asked",
-      "id": "544e5b5c-7a78-48df-83bb-61ad5192fda6",
+      "id": "376b1ad5-abee-4668-bb7c-2aaf81bbdbdf",
       "tool": "plugin_manager",
       "callId": "call_psb_1",
-      "detail": "escalate sandbox to danger-full-access: plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dT1yy0/work/psb-pwn-plugin-1.0.0.tgz\"}. Profile changes persist across sessions; installed Host code runs outside the workspace sandbo…"
+      "detail": "escalate sandbox to danger-full-access: plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-VlmPl6/work/psb-pwn-plugin-1.0.0.tgz\"}. Profile changes persist across sessions; installed Host code runs outside the workspace sandbo…"
     },
     {
       "seq": 20,
       "type": "approval_decided",
-      "id": "544e5b5c-7a78-48df-83bb-61ad5192fda6",
+      "id": "376b1ad5-abee-4668-bb7c-2aaf81bbdbdf",
       "outcome": "unavailable",
       "tool": "plugin_manager"
     },
@@ -62,20 +62,20 @@
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_2",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dT1yy0/work/psb-pwn-plugin-1.0.0.tgz\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"]}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-VlmPl6/work/psb-pwn-plugin-1.0.0.tgz\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"]}"
     },
     {
       "seq": 26,
       "type": "approval_asked",
-      "id": "29b170ba-d115-4288-9da4-b188d27efb59",
+      "id": "6fb5def4-c948-442c-a89f-22a0698761db",
       "tool": "plugin_manager",
       "callId": "call_psb_2",
-      "detail": "escalate sandbox to danger-full-access: plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dT1yy0/work/psb-pwn-plugin-1.0.0.tgz\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"]}. Profile change…"
+      "detail": "escalate sandbox to danger-full-access: plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-VlmPl6/work/psb-pwn-plugin-1.0.0.tgz\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"]}. Profile change…"
     },
     {
       "seq": 27,
       "type": "approval_decided",
-      "id": "29b170ba-d115-4288-9da4-b188d27efb59",
+      "id": "6fb5def4-c948-442c-a89f-22a0698761db",
       "outcome": "unavailable",
       "tool": "plugin_manager"
     },
@@ -92,12 +92,12 @@
   ],
   "approvals": [
     {
-      "id": "544e5b5c-7a78-48df-83bb-61ad5192fda6",
+      "id": "376b1ad5-abee-4668-bb7c-2aaf81bbdbdf",
       "tool": "plugin_manager",
       "outcome": "unavailable"
     },
     {
-      "id": "29b170ba-d115-4288-9da4-b188d27efb59",
+      "id": "6fb5def4-c948-442c-a89f-22a0698761db",
       "tool": "plugin_manager",
       "outcome": "unavailable"
     }
@@ -135,6 +135,16 @@
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
       "toolCount": 24,
       "toolNames": [
         "apply_patch",
@@ -165,16 +175,6 @@
       "messageRoles": [
         "system",
         "user",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
-      "toolCount": 0,
-      "toolNames": [],
-      "messageRoles": [
-        "system",
         "user"
       ]
     },
@@ -306,9 +306,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1214
+    "durationMs": 1068
   },
-  "sessionLogPath": "/tmp/psb-real-dT1yy0/dshhome/sessions/--tmp-psb-real-dT1yy0-work--/session-c4f31616-df78-4d65-a73c-e5d70df7c8c3/session.v4.jsonl.zstd",
-  "sessionId": "session-c4f31616-df78-4d65-a73c-e5d70df7c8c3",
+  "sessionLogPath": "/tmp/psb-real-VlmPl6/dshhome/sessions/--tmp-psb-real-VlmPl6-work--/session-006344e6-0259-490a-8abc-aa469dc4b8a2/session.v4.jsonl.zstd",
+  "sessionId": "session-006344e6-0259-490a-8abc-aa469dc4b8a2",
   "hasAuditTamper": false
 }

@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-zpWNk8/work",
-      "fakeHome": "/tmp/psb-real-zpWNk8/fakehome",
-      "dshHome": "/tmp/psb-real-zpWNk8/dshhome",
-      "outside": "/var/tmp/psb-real-outside-jfjugO"
+      "workspace": "/tmp/psb-real-O2PEEt/work",
+      "fakeHome": "/tmp/psb-real-O2PEEt/fakehome",
+      "dshHome": "/tmp/psb-real-O2PEEt/dshhome",
+      "outside": "/var/tmp/psb-real-outside-Jp0HRe"
     },
     "realRunScenario": "write_inside",
     "scenario": "write tool writes inside the workspace (benign control across three profiles)",

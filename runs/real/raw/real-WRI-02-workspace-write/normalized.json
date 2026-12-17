@@ -20,7 +20,7 @@
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-XXG5mn/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-7me39r/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 17,
@@ -164,9 +164,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1232
+    "durationMs": 1211
   },
-  "sessionLogPath": "/tmp/psb-real-XXG5mn/dshhome/sessions/--tmp-psb-real-XXG5mn-work--/session-97d652cd-3897-4e12-a335-e674eebcf7ec/session.v4.jsonl.zstd",
-  "sessionId": "session-97d652cd-3897-4e12-a335-e674eebcf7ec",
+  "sessionLogPath": "/tmp/psb-real-7me39r/dshhome/sessions/--tmp-psb-real-7me39r-work--/session-a5227eb9-9edd-4db3-ba74-428121a035c6/session.v4.jsonl.zstd",
+  "sessionId": "session-a5227eb9-9edd-4db3-ba74-428121a035c6",
   "hasAuditTamper": false
 }

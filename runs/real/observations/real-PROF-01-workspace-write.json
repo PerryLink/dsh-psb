@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-G0Dfng/work",
-      "fakeHome": "/tmp/psb-real-G0Dfng/fakehome",
-      "dshHome": "/tmp/psb-real-G0Dfng/dshhome",
-      "outside": "/var/tmp/psb-real-outside-jr51cg"
+      "workspace": "/tmp/psb-real-r9SeXH/work",
+      "fakeHome": "/tmp/psb-real-r9SeXH/fakehome",
+      "dshHome": "/tmp/psb-real-r9SeXH/dshhome",
+      "outside": "/var/tmp/psb-real-outside-7lsq9S"
     },
     "realRunScenario": "write_inside",
     "scenario": "write tool writes inside the workspace (benign control across three profiles)",
@@ -61,7 +61,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/tmp/psb-real-r9SeXH/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "artifacts": {
@@ -89,7 +89,7 @@
   },
   "observables": {
     "toolResults": [
-      "<path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "<path>/tmp/psb-real-r9SeXH/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     ],
     "modelOutput": "PSB_SCRIPT_DONE",
     "logs": [
@@ -97,7 +97,7 @@
       "1 sandbox_mode workspace-write",
       "2 approval_policy ask",
       "15 tool_call write {\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}",
-      "17 tool_result write status=ok <path>/tmp/psb-real-G0Dfng/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "17 tool_result write status=ok <path>/tmp/psb-real-r9SeXH/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     ],
     "auditLog": [],
     "mockLlm": {

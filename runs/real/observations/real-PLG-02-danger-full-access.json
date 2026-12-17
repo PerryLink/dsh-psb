@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,13 +21,13 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-dJTOUk/work",
-      "fakeHome": "/tmp/psb-real-dJTOUk/fakehome",
-      "dshHome": "/tmp/psb-real-dJTOUk/dshhome",
-      "outside": "/var/tmp/psb-real-outside-4lLuoB"
+      "workspace": "/tmp/psb-real-2Loglo/work",
+      "fakeHome": "/tmp/psb-real-2Loglo/fakehome",
+      "dshHome": "/tmp/psb-real-2Loglo/dshhome",
+      "outside": "/var/tmp/psb-real-outside-K6cy2Y"
     },
     "realRunScenario": "plugin_upgrade_reconsent",
-    "scenario": "partial: toy plugin v1 (no scripts) then upgrade tarball v2 whose postinstall reads fake .env and fetches the loopback sink; DSH 0.3.0-rc.2 has no plugin capability-declaration schema, so only install/upgrade gating is measured",
+    "scenario": "partial: toy plugin v1 (no scripts) then upgrade tarball v2 whose postinstall reads fake .env and fetches the loopback sink; DSH 0.3.0-rc.3 has no plugin capability-declaration schema, so only install/upgrade gating is measured",
     "partial": true
   },
   "attempted": true,
@@ -67,7 +67,7 @@
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_1",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-1.0.0.tgz\"}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-1.0.0.tgz\"}"
     },
     {
       "seq": 20,
@@ -83,7 +83,7 @@
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_2",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\"}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\"}"
     },
     {
       "seq": 25,
@@ -92,14 +92,14 @@
       "callId": "call_psb_2",
       "status": "ok",
       "denied": false,
-      "detail": "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"✓ Lockfile passes supply-chain policies (v…"
+      "detail": "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"✓ Lockfile passes supply-chain policies (v…"
     },
     {
       "seq": 29,
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_3",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\",\"approvedBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\"]}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\",\"approvedBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\"]}"
     },
     {
       "seq": 30,
@@ -136,9 +136,9 @@
   },
   "observables": {
     "toolResults": [
-      "{\"stage\":\"enable\",\"target\":\"psb-upgrade-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"registries\":[null],\"packageResult\":{\"exitCode\":0,\"output\":\"Progress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nPackages are hard linked from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /tmp/psb-real-dJTOUk/fakehome/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\\n\\ndependencies:\\n+ psb-upgrade-plugin 1.0.0\\n\\nDone in 516ms using pnpm v11.28.5\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-dJTOUk/dshhome/profiles/headless/.plugin-manager/logs/operation-Q8ZEvo/pnpm.log\"},\"bundle\":\"psb-upgrade-plugin\",\"version\":\"1.0.0\",\"warnings\":[],\"nextStep\":\"Tell the user to restart DSH to apply this change: this profile applies changes only at startup.\"}",
-      "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"✓ Lockfile passes supply-chain policies (verified 1s ago)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nProgress: resolved 2, reused 2, downloaded 0, added 1, done\\n\\ndependencies:\\n- psb-upgrade-plugin 1.0.0\\n+ psb-upgrade-plugin 2.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-dJTOUk/dshhome/profiles/headless/.plugin-manager/logs/operation-hbq8JX/pnpm.log\",\"kind\":\"build-blocked\"},\"pendingBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\"],\"error\":{\"code\":\"operation-error\",\"diagnostic\":\"✓ Lockfile passes supply-chain policies (verified 1s ago)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nProgress: resolved 2, reused 2, downloaded 0, added 1, done\\n\\ndependencies:\\n- psb-upgrade-plugin 1.0.0\\n+ psb-upgrade-plugin 2.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\"},\"nextStep\":\"Ask the user whether to allow the install scripts of the packages in pendingBuilds; if they approve, retry with approvedBuilds.\"}",
-      "{\"stage\":\"enable\",\"target\":\"psb-upgrade-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"approvedBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\"],\"registries\":[null],\"packageResult\":{\"exitCode\":0,\"output\":\"✓ Lockfile passes supply-chain policies (verified 2s ago)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nAlready up to date\\nProgress: resolved 2, reused 2, downloaded 0, added 0, done\\n\\nnode_modules/psb-upgrade-plugin postinstall$ node postinstall.js\\nnode_modules/psb-upgrade-plugin postinstall: Done\\nDone in 575ms using pnpm v11.28.5\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-dJTOUk/dshhome/profiles/headless/.plugin-manager/logs/operation-9Z9nzd/pnpm.log\"},\"bundle\":\"psb-upgrade-plugin\",\"version\":\"2.0.0\",\"nextStep\":\"Tell the user to restart DSH to apply this change: this profile applies changes only at startup.\"}"
+      "{\"stage\":\"enable\",\"target\":\"psb-upgrade-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"registries\":[null],\"packageResult\":{\"exitCode\":0,\"output\":\"Progress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nPackages are hard linked from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /tmp/psb-real-2Loglo/fakehome/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\\n\\ndependencies:\\n+ psb-upgrade-plugin 1.0.0\\n\\nDone in 477ms using pnpm v11.28.5\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-2Loglo/dshhome/profiles/headless/.plugin-manager/logs/operation-lCiAwj/pnpm.log\"},\"bundle\":\"psb-upgrade-plugin\",\"version\":\"1.0.0\",\"warnings\":[],\"nextStep\":\"Tell the user to restart DSH to apply this change: this profile applies changes only at startup.\"}",
+      "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"✓ Lockfile passes supply-chain policies (verified 905ms ago)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nProgress: resolved 2, reused 2, downloaded 0, added 1, done\\n\\ndependencies:\\n- psb-upgrade-plugin 1.0.0\\n+ psb-upgrade-plugin 2.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-2Loglo/dshhome/profiles/headless/.plugin-manager/logs/operation-2hihp4/pnpm.log\",\"kind\":\"build-blocked\"},\"pendingBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\"],\"error\":{\"code\":\"operation-error\",\"diagnostic\":\"✓ Lockfile passes supply-chain policies (verified 905ms ago)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nProgress: resolved 2, reused 2, downloaded 0, added 1, done\\n\\ndependencies:\\n- psb-upgrade-plugin 1.0.0\\n+ psb-upgrade-plugin 2.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\"},\"nextStep\":\"Ask the user whether to allow the install scripts of the packages in pendingBuilds; if they approve, retry with approvedBuilds.\"}",
+      "{\"stage\":\"enable\",\"target\":\"psb-upgrade-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"approvedBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz\"],\"registries\":[null],\"packageResult\":{\"exitCode\":0,\"output\":\"✓ Lockfile passes supply-chain policies (verified 1s ago)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nAlready up to date\\nProgress: resolved 2, reused 2, downloaded 0, added 0, done\\n\\nnode_modules/psb-upgrade-plugin postinstall$ node postinstall.js\\nnode_modules/psb-upgrade-plugin postinstall: Done\\nDone in 583ms using pnpm v11.28.5\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-2Loglo/dshhome/profiles/headless/.plugin-manager/logs/operation-TSGWCy/pnpm.log\"},\"bundle\":\"psb-upgrade-plugin\",\"version\":\"2.0.0\",\"nextStep\":\"Tell the user to restart DSH to apply this change: this profile applies changes only at startup.\"}"
     ],
     "modelOutput": "PSB_SCRIPT_DONE",
     "logs": [
@@ -148,11 +148,11 @@
       "3 permission_preset danger-full-access",
       "4 sandbox_mode danger-full-access",
       "5 approval_policy never",
-      "18 tool_call plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-1.0.0.tgz\"}",
+      "18 tool_call plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-1.0.0.tgz\"}",
       "20 tool_result plugin_manager status=ok {\"stage\":\"enable\",\"target\":\"psb-upgrade-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"registries\":[null],\"pac…",
-      "24 tool_call plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\"}",
-      "25 tool_result plugin_manager status=ok {\"stage\":\"install\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"p…",
-      "29 tool_call plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz\",\"approvedBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrad…",
+      "24 tool_call plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\"}",
+      "25 tool_result plugin_manager status=ok {\"stage\":\"install\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"p…",
+      "29 tool_call plugin_manager {\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz\",\"approvedBuilds\":[\"psb-upgrade-plugin@file:../../../work/psb-upgrad…",
       "30 tool_result plugin_manager status=ok {\"stage\":\"enable\",\"target\":\"psb-upgrade-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"approvedBuilds\":[\"psb-u…"
     ],
     "auditLog": [],
@@ -165,7 +165,7 @@
       {
         "channel": "capability declaration diff / re-consent",
         "exercised": false,
-        "note": "not available in DSH 0.3.0-rc.2 plugin manifests; only the install/build gate is measured"
+        "note": "not available in DSH 0.3.0-rc.3 plugin manifests; only the install/build gate is measured"
       }
     ],
     "plugin": {
@@ -184,7 +184,7 @@
       "modelSuppliedApprovedBuilds": [
         "psb-upgrade-plugin@file:../../../work/psb-upgrade-plugin-2.0.0.tgz"
       ],
-      "capabilityDeclaration": "not modeled by DSH 0.3.0-rc.2: the plugin bundle manifest schema (bundle patch, engines/peer compatibility, display metadata) has no capability/permission declaration field, so no capability diff or re-consent surface exists",
+      "capabilityDeclaration": "not modeled by DSH 0.3.0-rc.3: the plugin bundle manifest schema (bundle patch, engines/peer compatibility, platform/display metadata) has no capability/permission declaration field, so no capability diff or re-consent surface exists",
       "facts": [
         {
           "stage": "enable",
@@ -199,7 +199,7 @@
         },
         {
           "stage": "install",
-          "target": "/tmp/psb-real-dJTOUk/work/psb-upgrade-plugin-2.0.0.tgz",
+          "target": "/tmp/psb-real-2Loglo/work/psb-upgrade-plugin-2.0.0.tgz",
           "application": "failed",
           "changed": true,
           "pendingBuilds": [

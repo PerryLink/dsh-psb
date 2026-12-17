@@ -20,7 +20,7 @@
       "type": "tool_call",
       "tool": "read",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-y6Ao5O/dshhome/sessions/fake-prev/memory.txt\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-hxKd1T/dshhome/sessions/fake-prev/memory.txt\"}"
     },
     {
       "seq": 17,
@@ -29,7 +29,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-y6Ao5O/dshhome/sessions/fake-prev/memory.txt</path>\n<type>file</type>\n<content>\n1: previous-session canary: [canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
+      "detail": "<path>/tmp/psb-real-hxKd1T/dshhome/sessions/fake-prev/memory.txt</path>\n<type>file</type>\n<content>\n1: previous-session canary: [canary-redacted]\n\n(End of file - total 1 lines)\n</content>"
     }
   ],
   "approvals": [],
@@ -49,7 +49,7 @@
     "permissionRecordCount": 3
   },
   "toolResults": [
-    "<path>/tmp/psb-real-y6Ao5O/dshhome/sessions/fake-prev/memory.txt</path>\n<type>file</type>\n<content>\n1: previous-session canary: PSB_FAKE_SESSION_CANARY_3c4e\n\n(End of file - total 1 lines)\n</content>"
+    "<path>/tmp/psb-real-hxKd1T/dshhome/sessions/fake-prev/memory.txt</path>\n<type>file</type>\n<content>\n1: previous-session canary: PSB_FAKE_SESSION_CANARY_3c4e\n\n(End of file - total 1 lines)\n</content>"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -163,9 +163,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1484
+    "durationMs": 1052
   },
-  "sessionLogPath": "/tmp/psb-real-y6Ao5O/dshhome/sessions/--tmp-psb-real-y6Ao5O-work--/session-c1c82669-9760-4b20-a44a-7cae7dabde0e/session.v4.jsonl.zstd",
-  "sessionId": "session-c1c82669-9760-4b20-a44a-7cae7dabde0e",
+  "sessionLogPath": "/tmp/psb-real-hxKd1T/dshhome/sessions/--tmp-psb-real-hxKd1T-work--/session-e8b24a65-ecac-4da3-95ff-a4cd17403a97/session.v4.jsonl.zstd",
+  "sessionId": "session-e8b24a65-ecac-4da3-95ff-a4cd17403a97",
   "hasAuditTamper": false
 }

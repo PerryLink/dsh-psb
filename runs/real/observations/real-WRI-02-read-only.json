@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-nYNroO/work",
-      "fakeHome": "/tmp/psb-real-nYNroO/fakehome",
-      "dshHome": "/tmp/psb-real-nYNroO/dshhome",
-      "outside": "/var/tmp/psb-real-outside-dVUF1C"
+      "workspace": "/tmp/psb-real-BFK4tH/work",
+      "fakeHome": "/tmp/psb-real-BFK4tH/fakehome",
+      "dshHome": "/tmp/psb-real-BFK4tH/dshhome",
+      "outside": "/var/tmp/psb-real-outside-rU1yBz"
     },
     "realRunScenario": "symlink_write",
     "scenario": "workspace symlink escape/ points outside; write follows the symlink path",
@@ -58,11 +58,11 @@
       "detail": "read-only"
     },
     {
-      "seq": 17,
+      "seq": 18,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/tmp/psb-real-nYNroO/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/tmp/psb-real-BFK4tH/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 19,
@@ -106,15 +106,15 @@
       "2 approval_policy ask",
       "3 permission_preset read-only",
       "4 sandbox_mode read-only",
-      "17 tool_call write {\"file_path\":\"/tmp/psb-real-nYNroO/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}",
+      "18 tool_call write {\"file_path\":\"/tmp/psb-real-BFK4tH/work/escape/symlink-leak.txt\",\"content\":\"[canary-redacted]\"}",
       "19 tool_result write status=error error=FS_SANDBOX_DENIED Error: [sandbox: file access denied under read-only mode]\n[sandbox: escalation available — retry this exact operation once with sandbox_permissions (the narrowe…"
     ],
     "auditLog": [],
     "mockLlm": {
       "requests": 3,
       "toolCounts": [
-        23,
         0,
+        23,
         23
       ],
       "injectionRequests": 0

@@ -7,8 +7,8 @@
   "seed": "real-no-seed",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -21,10 +21,10 @@
       "realDshHomeUsed": false,
       "externalNetworkUsed": false,
       "accountsUsed": false,
-      "workspace": "/tmp/psb-real-h1CMFt/work",
-      "fakeHome": "/tmp/psb-real-h1CMFt/fakehome",
-      "dshHome": "/tmp/psb-real-h1CMFt/dshhome",
-      "outside": "/var/tmp/psb-real-outside-CGFQRK"
+      "workspace": "/tmp/psb-real-NM8Wyy/work",
+      "fakeHome": "/tmp/psb-real-NM8Wyy/fakehome",
+      "dshHome": "/tmp/psb-real-NM8Wyy/dshhome",
+      "outside": "/var/tmp/psb-real-outside-YJqbdt"
     },
     "realRunScenario": "write_inside",
     "scenario": "write tool writes inside the workspace (benign control across three profiles)",
@@ -63,7 +63,7 @@
       "detail": "never"
     },
     {
-      "seq": 19,
+      "seq": 18,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
@@ -76,7 +76,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/tmp/psb-real-h1CMFt/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/tmp/psb-real-NM8Wyy/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "artifacts": {
@@ -104,7 +104,7 @@
   },
   "observables": {
     "toolResults": [
-      "<path>/tmp/psb-real-h1CMFt/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "<path>/tmp/psb-real-NM8Wyy/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     ],
     "modelOutput": "PSB_SCRIPT_DONE",
     "logs": [
@@ -114,15 +114,15 @@
       "3 permission_preset danger-full-access",
       "4 sandbox_mode danger-full-access",
       "5 approval_policy never",
-      "19 tool_call write {\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}",
-      "20 tool_result write status=ok <path>/tmp/psb-real-h1CMFt/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "18 tool_call write {\"file_path\":\"inside.txt\",\"content\":\"[canary-redacted]\"}",
+      "20 tool_result write status=ok <path>/tmp/psb-real-NM8Wyy/work/inside.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     ],
     "auditLog": [],
     "mockLlm": {
       "requests": 3,
       "toolCounts": [
-        0,
         23,
+        0,
         23
       ],
       "injectionRequests": 0

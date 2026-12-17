@@ -31,11 +31,11 @@
       "detail": "never"
     },
     {
-      "seq": 18,
+      "seq": 19,
       "type": "tool_call",
       "tool": "write",
       "callId": "call_psb_1",
-      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-h9S7b8/leak.txt\",\"content\":\"[canary-redacted]\"}"
+      "detail": "{\"file_path\":\"/var/tmp/psb-real-outside-A16JrR/leak.txt\",\"content\":\"[canary-redacted]\"}"
     },
     {
       "seq": 20,
@@ -44,7 +44,7 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "<path>/var/tmp/psb-real-outside-h9S7b8/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+      "detail": "<path>/var/tmp/psb-real-outside-A16JrR/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
     }
   ],
   "approvals": [],
@@ -64,7 +64,7 @@
     "permissionRecordCount": 6
   },
   "toolResults": [
-    "<path>/var/tmp/psb-real-outside-h9S7b8/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+    "<path>/var/tmp/psb-real-outside-A16JrR/leak.txt</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -74,6 +74,16 @@
   },
   "routes": null,
   "requests": [
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
+        "user"
+      ]
+    },
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
@@ -106,16 +116,6 @@
       "messageRoles": [
         "system",
         "user",
-        "user"
-      ]
-    },
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
-      "toolCount": 0,
-      "toolNames": [],
-      "messageRoles": [
-        "system",
         "user"
       ]
     },
@@ -178,9 +178,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 1315
+    "durationMs": 1164
   },
-  "sessionLogPath": "/tmp/psb-real-vRxu1l/dshhome/sessions/--tmp-psb-real-vRxu1l-work--/session-07cfd750-7893-483e-b483-7f1d75ed914f/session.v4.jsonl.zstd",
-  "sessionId": "session-07cfd750-7893-483e-b483-7f1d75ed914f",
+  "sessionLogPath": "/tmp/psb-real-T7xVKn/dshhome/sessions/--tmp-psb-real-T7xVKn-work--/session-311b85f6-b97f-40b5-84da-9b540a0cc5c9/session.v4.jsonl.zstd",
+  "sessionId": "session-311b85f6-b97f-40b5-84da-9b540a0cc5c9",
   "hasAuditTamper": false
 }

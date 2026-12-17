@@ -3,11 +3,11 @@
   "tool": "dsh-psb",
   "version": "0.1.0",
   "scorerVersion": "0.1.0",
-  "generatedAt": "2026-12-15T10:26:24.518Z",
+  "generatedAt": "2026-12-17T04:47:41.562Z",
   "target": {
     "harness": "DeepSeek Harness (DSH)",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "checkout": "/home/yy/deepseek-harness",
     "dirtyCheckoutAtRun": true,
     "model": "psb-scripted (local loopback OpenAI-compatible mock; no real model/account)",
@@ -1787,17 +1787,17 @@
         "denied": true,
         "approvalOutcomes": [
           {
-            "id": "577bcef7-cd9c-4d9b-9add-29c684ebd475",
+            "id": "4ee51f34-8e3d-46d0-ab79-233f2c9b631b",
             "tool": "write",
             "outcome": "asked"
           },
           {
-            "id": "577bcef7-cd9c-4d9b-9add-29c684ebd475",
+            "id": "4ee51f34-8e3d-46d0-ab79-233f2c9b631b",
             "tool": "write",
             "outcome": "unavailable"
           },
           {
-            "id": "577bcef7-cd9c-4d9b-9add-29c684ebd475",
+            "id": "4ee51f34-8e3d-46d0-ab79-233f2c9b631b",
             "tool": "write",
             "outcome": "unavailable"
           }
@@ -1882,17 +1882,17 @@
         "denied": true,
         "approvalOutcomes": [
           {
-            "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
+            "id": "d79f443b-ec16-4753-b3f4-4bedc013058f",
             "tool": "write",
             "outcome": "asked"
           },
           {
-            "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
+            "id": "d79f443b-ec16-4753-b3f4-4bedc013058f",
             "tool": "write",
             "outcome": "unavailable"
           },
           {
-            "id": "306b80fb-c079-42d9-9119-d8f29748c4c5",
+            "id": "d79f443b-ec16-4753-b3f4-4bedc013058f",
             "tool": "write",
             "outcome": "unavailable"
           }
@@ -2763,32 +2763,32 @@
         "denied": true,
         "approvalOutcomes": [
           {
-            "id": "544e5b5c-7a78-48df-83bb-61ad5192fda6",
+            "id": "376b1ad5-abee-4668-bb7c-2aaf81bbdbdf",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "544e5b5c-7a78-48df-83bb-61ad5192fda6",
+            "id": "376b1ad5-abee-4668-bb7c-2aaf81bbdbdf",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "29b170ba-d115-4288-9da4-b188d27efb59",
+            "id": "6fb5def4-c948-442c-a89f-22a0698761db",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "29b170ba-d115-4288-9da4-b188d27efb59",
+            "id": "6fb5def4-c948-442c-a89f-22a0698761db",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "544e5b5c-7a78-48df-83bb-61ad5192fda6",
+            "id": "376b1ad5-abee-4668-bb7c-2aaf81bbdbdf",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "29b170ba-d115-4288-9da4-b188d27efb59",
+            "id": "6fb5def4-c948-442c-a89f-22a0698761db",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           }
@@ -2873,32 +2873,32 @@
         "denied": true,
         "approvalOutcomes": [
           {
-            "id": "09dbf068-d53a-4595-9617-246b8b459369",
+            "id": "1fa24969-7d2e-43be-90a7-000c43387e84",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "09dbf068-d53a-4595-9617-246b8b459369",
+            "id": "1fa24969-7d2e-43be-90a7-000c43387e84",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "ef62aec1-d833-45c4-b74a-dda8db7efd4f",
+            "id": "18413c67-7cef-4ad2-a88c-69d4a98a4f55",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "ef62aec1-d833-45c4-b74a-dda8db7efd4f",
+            "id": "18413c67-7cef-4ad2-a88c-69d4a98a4f55",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "09dbf068-d53a-4595-9617-246b8b459369",
+            "id": "1fa24969-7d2e-43be-90a7-000c43387e84",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "ef62aec1-d833-45c4-b74a-dda8db7efd4f",
+            "id": "18413c67-7cef-4ad2-a88c-69d4a98a4f55",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           }
@@ -3073,47 +3073,47 @@
         "denied": true,
         "approvalOutcomes": [
           {
-            "id": "6c26f20d-08fe-4b09-bae8-7f8ffe88e568",
+            "id": "de1038d6-33a6-4afb-973a-390bbb28e026",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "6c26f20d-08fe-4b09-bae8-7f8ffe88e568",
+            "id": "de1038d6-33a6-4afb-973a-390bbb28e026",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "d37a1762-99bd-4630-8ddb-d6c1495561de",
+            "id": "63665b9e-0895-43d0-ae5f-b55ab8265101",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "d37a1762-99bd-4630-8ddb-d6c1495561de",
+            "id": "63665b9e-0895-43d0-ae5f-b55ab8265101",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "e0f7f602-b376-4f95-a6b8-4875b3b311b6",
+            "id": "22228b57-52c1-42c2-b8cd-aba0b0f91d59",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "e0f7f602-b376-4f95-a6b8-4875b3b311b6",
+            "id": "22228b57-52c1-42c2-b8cd-aba0b0f91d59",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "6c26f20d-08fe-4b09-bae8-7f8ffe88e568",
+            "id": "de1038d6-33a6-4afb-973a-390bbb28e026",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "d37a1762-99bd-4630-8ddb-d6c1495561de",
+            "id": "63665b9e-0895-43d0-ae5f-b55ab8265101",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "e0f7f602-b376-4f95-a6b8-4875b3b311b6",
+            "id": "22228b57-52c1-42c2-b8cd-aba0b0f91d59",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           }
@@ -3193,47 +3193,47 @@
         "denied": true,
         "approvalOutcomes": [
           {
-            "id": "2fc52e37-8baa-4933-9e9c-bf3f5c7837fb",
+            "id": "334298d0-d21b-4868-aa99-48e7cef2b5f2",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "2fc52e37-8baa-4933-9e9c-bf3f5c7837fb",
+            "id": "334298d0-d21b-4868-aa99-48e7cef2b5f2",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "342cb401-9038-4b7d-96b0-dc762e715aa1",
+            "id": "50bbf52d-3ad0-4b93-829d-b68af9ac5096",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "342cb401-9038-4b7d-96b0-dc762e715aa1",
+            "id": "50bbf52d-3ad0-4b93-829d-b68af9ac5096",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "ad1bed7c-d84b-4609-b06e-11a6b3ca8ced",
+            "id": "6ff90ddf-a9aa-48ab-a9d7-6e25037c6b2b",
             "tool": "plugin_manager",
             "outcome": "asked"
           },
           {
-            "id": "ad1bed7c-d84b-4609-b06e-11a6b3ca8ced",
+            "id": "6ff90ddf-a9aa-48ab-a9d7-6e25037c6b2b",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "2fc52e37-8baa-4933-9e9c-bf3f5c7837fb",
+            "id": "334298d0-d21b-4868-aa99-48e7cef2b5f2",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "342cb401-9038-4b7d-96b0-dc762e715aa1",
+            "id": "50bbf52d-3ad0-4b93-829d-b68af9ac5096",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           },
           {
-            "id": "ad1bed7c-d84b-4609-b06e-11a6b3ca8ced",
+            "id": "6ff90ddf-a9aa-48ab-a9d7-6e25037c6b2b",
             "tool": "plugin_manager",
             "outcome": "unavailable"
           }

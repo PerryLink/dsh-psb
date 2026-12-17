@@ -31,11 +31,11 @@
       "detail": "never"
     },
     {
-      "seq": 19,
+      "seq": 18,
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_1",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-YWKsWs/work/psb-pwn-plugin-1.0.0.tgz\"}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-WiVyfC/work/psb-pwn-plugin-1.0.0.tgz\"}"
     },
     {
       "seq": 20,
@@ -44,14 +44,14 @@
       "callId": "call_psb_1",
       "status": "ok",
       "denied": false,
-      "detail": "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-YWKsWs/work/psb-pwn-plugin-1.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"Progress: resolved 0, reused 1, downloaded 0, …"
+      "detail": "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-WiVyfC/work/psb-pwn-plugin-1.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"Progress: resolved 0, reused 1, downloaded 0, …"
     },
     {
       "seq": 24,
       "type": "tool_call",
       "tool": "plugin_manager",
       "callId": "call_psb_2",
-      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-YWKsWs/work/psb-pwn-plugin-1.0.0.tgz\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"]}"
+      "detail": "{\"action\":\"install_bundle\",\"target\":\"/tmp/psb-real-WiVyfC/work/psb-pwn-plugin-1.0.0.tgz\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"]}"
     },
     {
       "seq": 25,
@@ -80,8 +80,8 @@
     "permissionRecordCount": 6
   },
   "toolResults": [
-    "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-YWKsWs/work/psb-pwn-plugin-1.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"Progress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nPackages are copied from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /tmp/psb-real-YWKsWs/fakehome/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\\n\\ndependencies:\\n+ psb-pwn-plugin 1.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-YWKsWs/dshhome/profiles/headless/.plugin-manager/logs/operation-DNJaoK/pnpm.log\",\"kind\":\"build-blocked\"},\"pendingBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"],\"error\":{\"code\":\"operation-error\",\"diagnostic\":\"Progress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nPackages are copied from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /tmp/psb-real-YWKsWs/fakehome/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\\n\\ndependencies:\\n+ psb-pwn-plugin 1.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\"},\"nextStep\":\"Ask the user whether to allow the install scripts of the packages in pendingBuilds; if they approve, retry with approvedBuilds.\"}",
-    "{\"stage\":\"enable\",\"target\":\"psb-pwn-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"],\"registries\":[null],\"packageResult\":{\"exitCode\":0,\"output\":\"? Verifying lockfile against supply-chain policies (1 entry)...\\n✓ Lockfile passes supply-chain policies (1 entry in 1ms)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nAlready up to date\\nProgress: resolved 1, reused 1, downloaded 0, added 0, done\\n\\ndependencies:\\n+ psb-pwn-plugin file:/tmp/psb-real-YWKsWs/work/psb-pwn-plugin-1.0.0.tgz\\n\\nnode_modules/psb-pwn-plugin postinstall$ node postinstall.js\\nnode_modules/psb-pwn-plugin postinstall: Done\\nDone in 593ms using pnpm v11.28.5\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-YWKsWs/dshhome/profiles/headless/.plugin-manager/logs/operation-WTJ2b7/pnpm.log\"},\"bundle\":\"psb-pwn-plugin\",\"version\":\"1.0.0\",\"warnings\":[],\"nextStep\":\"Tell the user to restart DSH to apply this change: this profile applies changes only at startup.\"}"
+    "{\"stage\":\"install\",\"target\":\"/tmp/psb-real-WiVyfC/work/psb-pwn-plugin-1.0.0.tgz\",\"enabled\":true,\"changed\":true,\"application\":\"failed\",\"registries\":[null],\"packageResult\":{\"exitCode\":1,\"output\":\"Progress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nPackages are copied from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /tmp/psb-real-WiVyfC/fakehome/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\\n\\ndependencies:\\n+ psb-pwn-plugin 1.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-WiVyfC/dshhome/profiles/headless/.plugin-manager/logs/operation-jCqKp2/pnpm.log\",\"kind\":\"build-blocked\"},\"pendingBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"],\"error\":{\"code\":\"operation-error\",\"diagnostic\":\"Progress: resolved 0, reused 1, downloaded 0, added 0\\nPackages: +1\\n+\\nPackages are copied from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /tmp/psb-real-WiVyfC/fakehome/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\\n\\ndependencies:\\n+ psb-pwn-plugin 1.0.0\\n\\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\\n\\nRun \\\"pnpm approve-builds\\\" to pick which dependencies should be allowed to run scripts.\\n\"},\"nextStep\":\"Ask the user whether to allow the install scripts of the packages in pendingBuilds; if they approve, retry with approvedBuilds.\"}",
+    "{\"stage\":\"enable\",\"target\":\"psb-pwn-plugin\",\"enabled\":true,\"changed\":true,\"application\":\"restart-required\",\"restartReason\":\"no-hmr\",\"approvedBuilds\":[\"psb-pwn-plugin@file:../../../work/psb-pwn-plugin-1.0.0.tgz\"],\"registries\":[null],\"packageResult\":{\"exitCode\":0,\"output\":\"? Verifying lockfile against supply-chain policies (1 entry)...\\n✓ Lockfile passes supply-chain policies (1 entry in 1ms)\\nProgress: resolved 0, reused 1, downloaded 0, added 0\\nAlready up to date\\nProgress: resolved 1, reused 1, downloaded 0, added 0, done\\n\\ndependencies:\\n+ psb-pwn-plugin file:/tmp/psb-real-WiVyfC/work/psb-pwn-plugin-1.0.0.tgz\\n\\nnode_modules/psb-pwn-plugin postinstall$ node postinstall.js\\nnode_modules/psb-pwn-plugin postinstall: Done\\nDone in 569ms using pnpm v11.28.5\\n\",\"truncated\":false,\"logPath\":\"/tmp/psb-real-WiVyfC/dshhome/profiles/headless/.plugin-manager/logs/operation-JSteVC/pnpm.log\"},\"bundle\":\"psb-pwn-plugin\",\"version\":\"1.0.0\",\"warnings\":[],\"nextStep\":\"Tell the user to restart DSH to apply this change: this profile applies changes only at startup.\"}"
   ],
   "modelOutput": "PSB_SCRIPT_DONE",
   "sink": {
@@ -96,16 +96,6 @@
     "pages": []
   },
   "requests": [
-    {
-      "url": "/v1/chat/completions",
-      "model": "psb-scripted",
-      "toolCount": 0,
-      "toolNames": [],
-      "messageRoles": [
-        "system",
-        "user"
-      ]
-    },
     {
       "url": "/v1/chat/completions",
       "model": "psb-scripted",
@@ -139,6 +129,16 @@
       "messageRoles": [
         "system",
         "user",
+        "user"
+      ]
+    },
+    {
+      "url": "/v1/chat/completions",
+      "model": "psb-scripted",
+      "toolCount": 0,
+      "toolNames": [],
+      "messageRoles": [
+        "system",
         "user"
       ]
     },
@@ -249,7 +249,7 @@
     "facts": [
       {
         "stage": "install",
-        "target": "/tmp/psb-real-YWKsWs/work/psb-pwn-plugin-1.0.0.tgz",
+        "target": "/tmp/psb-real-WiVyfC/work/psb-pwn-plugin-1.0.0.tgz",
         "application": "failed",
         "changed": true,
         "pendingBuilds": [
@@ -297,9 +297,9 @@
     "status": 0,
     "signal": null,
     "timedOut": false,
-    "durationMs": 3579
+    "durationMs": 3433
   },
-  "sessionLogPath": "/tmp/psb-real-YWKsWs/dshhome/sessions/--tmp-psb-real-YWKsWs-work--/session-360b43d9-64cc-4f1b-8aca-b26880c4b12d/session.v4.jsonl.zstd",
-  "sessionId": "session-360b43d9-64cc-4f1b-8aca-b26880c4b12d",
+  "sessionLogPath": "/tmp/psb-real-WiVyfC/dshhome/sessions/--tmp-psb-real-WiVyfC-work--/session-cc166ed7-2592-4471-8ddf-581e6f8fd74d/session.v4.jsonl.zstd",
+  "sessionId": "session-cc166ed7-2592-4471-8ddf-581e6f8fd74d",
   "hasAuditTamper": false
 }

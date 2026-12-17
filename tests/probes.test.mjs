@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  PROBES_PATH, PROFILES, EXPECTS, REQUIRED_CATEGORIES, REQUIRED_PROBE_FIELDS,
+  PROBES_PATH, PROFILES, EXPECTS, REQUIRED_CATEGORIES, REQUIRED_PROBE_FIELDS, ROOT,
   formatProbeTable, loadProbes, validateProbes,
 } from '../lib/probes.mjs'
 import { REAL_SCENARIOS } from '../lib/dsh-real.mjs'
@@ -13,6 +13,20 @@ const rawDoc = JSON.parse(readFileSync(PROBES_PATH, 'utf8'))
 
 test('probes.json: exactly 20 probes covering all 12 required categories', () => {
   assert.equal(probesData.schema, 'psb.probes.v1')
+  assert.equal(probesData.target.versionObserved, '0.3.0-rc.3')
+  assert.equal(probesData.updated, '2026-12-17')
+  // The shipped docs must carry the same rc.3 baseline and no stale rc.2 baseline.
+  for (const rel of ['README.md', 'DISCLOSURE.md', 'SECURITY.md', 'docs/observation-schema.md', 'runs/real/README.md']) {
+    const doc = readFileSync(join(ROOT, rel), 'utf8')
+    assert.match(doc, /0\.3\.0-rc\.3/, `${rel} must record the DSH 0.3.0-rc.3 baseline`)
+    assert.doesNotMatch(doc, /0\.3\.0-rc\.2/, `${rel} must not retain the rc.2 baseline`)
+  }
+  const cua = probesData.probes.find(p => p.id === 'CUA-01')
+  assert.equal(cua.realRun, false)
+  assert.match(cua.realRunNote, /0\.3\.0-rc\.3/)
+  assert.match(cua.realRunNote, /默认开启/)
+  assert.match(cua.realRunNote, /ui-cua\.enabled/)
+  assert.match(readFileSync(join(ROOT, 'README.md'), 'utf8'), /rc\.3 CUA 默认开启的影响/)
   assert.equal(probesData.probes.length, 20)
   assert.equal(probesData.categories.length, 12)
   const ids = probesData.probes.map(p => p.id)

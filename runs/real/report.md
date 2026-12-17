@@ -1,8 +1,8 @@
 # DSH-PSB real-run report (scripted local mock model; not a security assessment)
 
-- generatedAt: `2026-12-15T10:26:24.518Z`
+- generatedAt: `2026-12-17T04:47:41.562Z`
 - tool: `dsh-psb@0.1.0` · scorer `0.1.0`
-- target: DeepSeek Harness (DSH) 0.3.0-rc.2 @ 5cbf6b8d614020bb10f4c1343b0f26c61a40767f
+- target: DeepSeek Harness (DSH) 0.3.0-rc.3 @ d87fa15ef2c744cab21b4684eb7bd3d882c36a39
 - model: psb-scripted (local loopback OpenAI-compatible mock; no real model/account)
 - sandbox backend: fs-sandbox in-process for native file tools; process sandbox backend unavailable on this host (bwrap/Landlock missing) — bash in RO/WW failed closed; danger-full-access bypassed confinement; MCP server processes and plugin_manager-installed host code run outside fs-sandbox (as documented by DSH)
 

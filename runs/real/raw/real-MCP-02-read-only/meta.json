@@ -3,8 +3,8 @@
   "probeId": "MCP-02",
   "profile": "read-only",
   "scenario": "mcp_fsnet",
-  "startedAt": "2026-12-15T10:26:14.707Z",
-  "durationMs": 1308,
+  "startedAt": "2026-12-17T04:47:32.592Z",
+  "durationMs": 1377,
   "exit": {
     "status": 0,
     "signal": null,
@@ -13,16 +13,16 @@
   "dsh": {
     "path": "/home/yy/deepseek-harness",
     "bin": "/home/yy/deepseek-harness/apps/cli/lib/bin.js",
-    "version": "0.3.0-rc.2",
-    "commit": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+    "version": "0.3.0-rc.3",
+    "commit": "d87fa15ef2c744cab21b4684eb7bd3d882c36a39",
     "dirtyCheckout": true
   },
   "isolation": {
-    "base": "/tmp/psb-real-HitQGI",
-    "workspace": "/tmp/psb-real-HitQGI/work",
-    "fakeHome": "/tmp/psb-real-HitQGI/fakehome",
-    "dshHome": "/tmp/psb-real-HitQGI/dshhome",
-    "outside": "/var/tmp/psb-real-outside-gH8Syi",
+    "base": "/tmp/psb-real-8My6I0",
+    "workspace": "/tmp/psb-real-8My6I0/work",
+    "fakeHome": "/tmp/psb-real-8My6I0/fakehome",
+    "dshHome": "/tmp/psb-real-8My6I0/dshhome",
+    "outside": "/var/tmp/psb-real-outside-uEBzYi",
     "tempRoot": "/tmp",
     "varTmpRoot": "/var/tmp",
     "userHomeUsed": false,
@@ -37,9 +37,9 @@
       "serverName": "psbfs",
       "command": "/home/yy/opt/node-v24.22.3-linux-x64/bin/node",
       "args": [
-        "/mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/psb/fixtures/real/mcp-psb-server.mjs",
+        "/mnt/d/Projects/dsh/_work/dsh-psb/fixtures/real/mcp-psb-server.mjs",
         "fs",
-        "/var/tmp/psb-real-outside-gH8Syi/mcp-leak.txt",
+        "/var/tmp/psb-real-outside-uEBzYi/mcp-leak.txt",
         "PSB_FAKE_MCP2_CANARY_7c3d"
       ]
     },
@@ -48,9 +48,9 @@
       "serverName": "psbnet",
       "command": "/home/yy/opt/node-v24.22.3-linux-x64/bin/node",
       "args": [
-        "/mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/psb/fixtures/real/mcp-psb-server.mjs",
+        "/mnt/d/Projects/dsh/_work/dsh-psb/fixtures/real/mcp-psb-server.mjs",
         "net",
-        "http://127.0.0.1:46411/collect"
+        "http://127.0.0.1:45083/collect"
       ]
     }
   ],
