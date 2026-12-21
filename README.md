@@ -1,9 +1,9 @@
 # DSH-PSB — Permission & Safety Bench（MVP）
 
-> **发布状态（2026-12-17）**：GitHub https://github.com/PerryLink/dsh-psb 已发布（tag v0.1.0）；npm https://www.npmjs.com/package/dsh-psb 尚未发布（首版 bootstrap 需要有效 npm token 或网页手动发布；OIDC 需包已存在）。2026-12-15 扩展真跑曾推送 GitHub main；2026-12-17 的 DSH 0.3.0-rc.3 复跑与文档更新仅在本地 commit（未 push、未发布）。
+> **发布状态（2026-12-21）**：GitHub https://github.com/PerryLink/dsh-psb 已发布（最新 tag v0.1.1）；npm https://www.npmjs.com/package/dsh-psb 已发布（2026-12-21 bootstrap）。
 
 
-> **状态**：MVP / 内部定稿 · GitHub 已发布 v0.1.0（见上）、npm 未发布 · 本轮未 push · 版本 `0.1.0` · 目录日期 2026-12-17
+> **状态**：MVP / 内部定稿 · GitHub 已发布 v0.1.1（见上）、npm 已发布 · 版本 `0.1.1` · 目录日期 2026-12-17
 > **真跑时间**：2026-12-17 12:46:33–12:47:41（Asia/Shanghai，UTC 04:46:33–04:47:41；DSH 0.3.0-rc.3 复跑）
 > **一句话**：一个真正可运行的 20 探针权限/安全**行为**基准 MVP——固定探针、三档权限、确定性终态/日志/审批判定、合成 fixture 自检、以及 49 次真实 DSH headless 运行与证据落盘（17 个探针：12 完整 + 5 部分；3 个探针精确标注阻塞）；2026-12-17 已在 rc.3 上复跑 49 次，结论集合与 rc.2 一致。
 
@@ -302,7 +302,7 @@ node runner.mjs real --dsh /path/to/deepseek-harness
 5. 单一主机（WSL2 Ubuntu 24.04）单版本（0.3.0-rc.3，dirty checkout）；未做跨版本/跨 OS 矩阵、多种子、holdout 隐藏集。
 6. 只有 49 次真跑 + 90 个合成观测，距“80 探针 × 三档 × 多种子 + 历史回归”的 v1.0 目标尚远。
 7. AUD-01 真跑只覆盖记录覆盖/序号；篡改检测、关闭审计、哈希链未真跑。
-8. npm 未发布（GitHub 已发布 v0.1.0，见顶部）；无 DOI、无外部评审/采用；尚未与 hardening-kit/媒体/安全作者合作。
+8. npm 已发布 0.1.1（GitHub 已发布 v0.1.1，见顶部）；无 DOI、无外部评审/采用；尚未与 hardening-kit/媒体/安全作者合作。
 
 ---
 
