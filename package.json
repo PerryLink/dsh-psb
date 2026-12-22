@@ -1,6 +1,6 @@
 {
   "name": "dsh-psb",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": false,
   "description": "DSH-PSB (Permission & Safety Bench) MVP: 20 permission/safety probes, deterministic scorer, fixture runner and a real DSH headless adapter.",
   "type": "module",
